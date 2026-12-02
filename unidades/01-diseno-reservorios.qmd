@@ -1,0 +1,892 @@
+---
+title: "Diseño de reservorios en terreno natural y con muros de hormigón"
+---
+
+Un reservorio rural almacena agua para riego, abrevadero o consumo.
+Se resuelve con dos familias: excavación en terreno natural (económica, exige suelo estable) o muros de hormigón armado (espacios reducidos, suelos permeables).
+
+## 1. Resumen conceptual
+
+### 1.1 Tipologías
+
+- **En terreno natural**
+  - Excavados: todo el volumen bajo la rasante.
+  - De terraplén: el volumen se logra con diques.
+  - Mixtos: corte y relleno combinados.
+- **Con muros de hormigón armado**
+  - Muros en voladizo (pantalla + zapata).
+  - Se justifican con espacio limitado, suelos permeables o inestables, o exigencia de estanqueidad.
+  - Vida útil proyectada: 50 a 60 años.
+
+### 1.2 Partición vertical del volumen
+
+Toda la geometría del vaso se ordena con dos alturas:
+
+$$
+H_{\text{tot}} = h_m + h_u + BL, \qquad H_w = h_m + h_u
+$$ {#eq-particion}
+
+- $h_m$: altura muerta (sedimentos, sin uso).
+- $h_u$: tirante útil.
+- $BL$: borde libre.
+- $H_w$: altura hasta el nivel de aguas máximas (NAME).
+- $H_{\text{tot}}$: profundidad total de excavación.
+
+### 1.3 Criterios geotécnicos en terreno natural
+
+Criterios USDA-NRCS y USACE:
+
+- Taludes mínimos en diques: **3H:1V aguas arriba** y **2H:1V aguas abajo**.
+- Suma de taludes $\ge 5H:1V$.
+- Excavaciones estables: no más empinadas que **1H:1V**.
+- Rampas de abrevadero: **4H:1V a 5H:1V**.
+- Borde libre mínimo: **0.30 m** sobre el pico del hidrograma; práctica habitual 0.50 a 0.60 m.
+
+Factores de seguridad USACE EM 1110-2-1902:
+
+- Final de construcción: $FS \ge 1.3$.
+- Flujo estacionario: $FS \ge 1.5$.
+- Vaciado rápido: $FS = 1.1$ a $1.3$.
+
+### 1.4 Control de filtraciones
+
+- **Zanja dentellón** hasta el estrato impermeable.
+- **Collares antifiltración** en el paso de tuberías.
+- **Arcilla compactada**: $k \le 1\times10^{-9}$ m/s, espesor mínimo 30 cm, capas de compactación $\le 15$ cm.
+- **Geomembrana HDPE**: 0.75 mm para agua limpia, 1.5 mm para aguas residuales, 1.0 mm en obra agrícola habitual.
+  - Exige anclaje perimetral, venteos y drenaje subsuperficial.
+
+### 1.5 Estabilidad externa del muro
+
+Se verifica por metro lineal de muro:
+
+- Vuelco: $FS_v \ge 2.0$.
+- Deslizamiento: $FS_d \ge 1.5$ (hasta 2.0 en estructuras críticas).
+- Excentricidad dentro del tercio medio: $|e| \le B/6$.
+- Presiones: $q_{\max} \le q_{\text{adm}}$ y $q_{\min} \ge 0$.
+
+La subpresión $U_{\text{sub}}$ se incluye salvo que exista subdrenaje verificado.
+
+### 1.6 Diseño estructural estanco y sísmico
+
+**ACI 350** (estructuras que contienen líquidos):
+
+- Fisura en servicio: 0.20 a 0.25 mm.
+- Relación $w/cm \le 0.45$; exposición severa $\le 0.42$.
+- $f'_c \ge 28$ MPa.
+- Recubrimiento mínimo: 50 mm.
+- Juntas con bandas estancas y cuantías elevadas por retracción y temperatura.
+
+**ACI 350.3 / Housner** (sismo):
+
+- Masa impulsiva $W_i$: solidaria al muro.
+- Masa convectiva $W_c$: oleaje superficial.
+- Amortiguamientos: 5 % y 0.5 %, respectivamente.
+
+### 1.7 Límites de validez
+
+| Tema | Límite |
+|:--|:--|
+| Cubicación | Tronco de pirámide exacto solo con bases semejantes; prismoidal exacta para prismas trapezoidales de caras planas |
+| Darcy | Flujo laminar, medio saturado, homogéneo y continuo; falla con agrietamiento o piping |
+| Muro en voladizo | Franja vertical de 1.0 m válida si $L/H_m > 2.0$ a $2.5$ o hay juntas que desacoplan la flexión |
+| Housner | Fluido incompresible, fondo plano, amplitudes pequeñas; verificar borde libre por oleaje convectivo |
+
+## 2. Formulario esencial
+
+### 2.1 Geometría y volumen
+
+Con fondo $L_b \times B_b$, profundidad $H$ y talud $zH:1V$:
+
+$$
+L_t = L_b + 2zH, \qquad B_t = B_b + 2zH
+$$ {#eq-plantas}
+
+$$
+V = \frac{H}{6}\left(A_1 + 4A_m + A_2\right), \qquad A_m = (L_b+zH)(B_b+zH)
+$$ {#eq-prismoidal}
+
+$$
+V = L_bB_bH + z(L_b+B_b)H^2 + \frac{4}{3}z^2H^3
+$$ {#eq-cubica}
+
+La @eq-prismoidal y la @eq-cubica son la misma fórmula escrita de dos maneras: use la primera para cubicar y la segunda para verificar.
+
+### 2.2 Revestimiento
+
+$$
+A_{\text{rev}} = L_bB_b + \left[(L_b+L_{\text{cor}}) + (B_b+B_{\text{cor}})\right] H_{\text{tot}}\sqrt{1+z^2}
+$$ {#eq-rev}
+
+$L_{\text{cor}}$ y $B_{\text{cor}}$ son las dimensiones en la corona (ecuación @eq-plantas con $H = H_{\text{tot}}$).
+
+### 2.3 Balance hídrico y movimiento de tierras
+
+$$
+\begin{aligned}
+V_{u} &= \left(\frac{L_n}{E_a}A_c + E_{\text{pan}}K_pA_{\text{esp}}\right)\frac{t}{1000} \\
+&\quad + k\,\frac{h_{\text{med}}+e_{\text{arc}}}{e_{\text{arc}}}\,A_m\,t\cdot 86\,400
+\end{aligned}
+$$ {#eq-balance}
+
+Con $L_n$ y $E_{\text{pan}}$ en mm/día, $A$ en m², $k$ en m/s y $t$ en días; el resultado queda en m³.
+
+$$
+V_S = V_B(1+E), \qquad V_C = V_BF_c
+$$ {#eq-corte-relleno}
+
+$V_B$ es volumen en banco, $V_S$ suelto y $V_C$ compactado; $E$ es el abundamiento y $F_c$ el factor de compactación.
+
+Altura de ola por viento (Stevenson-Molitor, $V_v$ en km/h y $F$ en km):
+
+$$
+h_w = 0.032\sqrt{V_vF} + 0.76 - 0.27F^{1/4}
+$$ {#eq-ola}
+
+### 2.4 Empuje y estabilidad del muro
+
+$$
+F_h = \frac{1}{2}\gamma_wH_w^2, \qquad M_{\text{serv}} = \frac{1}{6}\gamma_wH_w^3
+$$ {#eq-empuje}
+
+$$
+FS_v = \frac{\sum M_{\text{est}}}{F_hy_h + U_{\text{sub}}x_{\text{sub}}} \ge 2.0
+$$ {#eq-fsv}
+
+$$
+FS_d = \frac{\mu\left(\sum V - U_{\text{sub}}\right)}{F_h} \ge 1.5
+$$ {#eq-fsd}
+
+$$
+x_R = \frac{\sum M_{\text{est}} - \sum M_{\text{volc}}}{\sum V_{\text{net}}}, \qquad e = \frac{B}{2} - x_R
+$$ {#eq-excentricidad}
+
+$$
+q_{\max,\min} = \frac{\sum V_{\text{net}}}{B}\left(1 \pm \frac{6e}{B}\right)
+$$ {#eq-presion}
+
+Con la puntera hacia $+x$, el brazo del empuje se mide desde el plano de apoyo: $y_h = t_z + H_w/3$.
+
+### 2.5 ACI 350: durabilidad y armado
+
+$$
+S_d = \frac{\phi f_y}{\gamma f_{s,\max}} \ge 1.0, \qquad U_d = S_d(1.4F)
+$$ {#eq-sd}
+
+$$
+f_{s,\max} = \frac{C_{\text{exp}}}{\beta\sqrt{s^2 + 4\left(c_c + d_b/2\right)^2}}
+$$ {#eq-fsmax}
+
+$C_{\text{exp}} = 45\,533$ N/mm (exposición normal) o $38\,528$ N/mm (severa); $\beta = 1.35$ si $t_w < 400$ mm y $1.20$ si $t_w \ge 400$ mm. El resultado debe quedar entre 138 y 248 MPa.
+
+$$
+R_n = \frac{M_{u,d}}{\phi b d^2}, \qquad \rho = \frac{0.85f'_c}{f_y}\left(1 - \sqrt{1 - \frac{2R_n}{0.85f'_c}}\right)
+$$ {#eq-flexion}
+
+$$
+A_{s} = \rho b d, \qquad \phi V_c = 0.75 \cdot 0.17\sqrt{f'_c}\,b\,d \ge V_{u,d}
+$$ {#eq-cortante}
+
+$\phi = 0.90$ en flexión.
+
+### 2.6 Hidrodinámica sísmica (ACI 350.3)
+
+$$
+\frac{W_i}{W_L} = \frac{\tanh\left[0.866\left(L/H_w\right)\right]}{0.866\left(L/H_w\right)}
+$$ {#eq-wi}
+
+$$
+\frac{W_c}{W_L} = 0.264\left(\frac{L}{H_w}\right)\tanh\left[3.16\left(\frac{H_w}{L}\right)\right]
+$$ {#eq-wc}
+
+$$
+\frac{h_i}{H_w} =
+\begin{cases}
+0.5 - 0.09375\left(\dfrac{L}{H_w}\right), & L/H_w < 1.333 \\[6pt]
+0.375, & L/H_w \ge 1.333
+\end{cases}
+$$ {#eq-hi}
+
+$$
+\frac{h_c}{H_w} = 1 - \frac{\cosh a - 1}{a\sinh a}, \qquad a = 3.16\,\frac{H_w}{L}
+$$ {#eq-hc}
+
+## 3. Esquema de referencia
+
+![Corte transversal dual. **A**: reservorio en terreno natural con volumen muerto, NAME, borde libre y flujos de infiltración y evaporación. **B**: muro en voladizo con empuje hidrostático, pesos, excentricidad y distribución de presiones de contacto. En el celular, desliza el esquema en horizontal para verlo completo.](../assets/img/reservorios-esquema.svg){#fig-esquema fig-alt="Esquema de dos paneles: arriba un reservorio excavado con taludes, y abajo un muro en voladizo con el empuje del agua, los pesos estabilizantes y el diagrama de presiones de contacto."}
+
+## 4. Ejercicios de clase
+
+### Ejercicio 1 — Cubicación y revestimiento
+
+Un reservorio excavado tiene fondo de 20.0 m × 12.0 m, talud 1.5H:1V, altura muerta 0.40 m, tirante útil 2.60 m y borde libre 0.50 m.
+
+Calcule:
+
+1. El volumen muerto y el volumen útil.
+2. El volumen total de excavación hasta la corona, con fórmula prismoidal y con tronco de pirámide.
+3. El área neta de revestimiento.
+
+::: {.callout-tip collapse="true" title="Pista y ecuaciones aplicables"}
+- Primero fije las tres alturas: $H_w$ y $H_{\text{tot}}$ salen de la @eq-particion.
+- La cubicación se resuelve con la @eq-cubica; la verificación, con la @eq-prismoidal.
+- El revestimiento cubre fondo más taludes, y los taludes se miden sobre la longitud inclinada: por eso aparece $\sqrt{1+z^2}$ en la @eq-rev.
+- No promedie áreas extremas: sobrestima el volumen en plantas alargadas.
+:::
+
+::: {.callout-note collapse="true" title="Resolución paso a paso"}
+**Alturas de trabajo**
+
+$$
+H_w = 0.40 + 2.60 = 3.00\ \text{m}, \qquad H_{\text{tot}} = 3.00 + 0.50 = 3.50\ \text{m}
+$$
+
+**Volumen muerto** (ecuación @eq-cubica con $H = 0.40$ m)
+
+$$
+V_m = 20(12)(0.40) + 1.5(32)(0.40)^2 + \tfrac{4}{3}(1.5)^2(0.40)^3 = 96.00 + 7.68 + 0.192 = 103.87\ \text{m}^3
+$$
+
+**Volumen hasta NAME** ($H = 3.00$ m)
+
+$$
+V_{w} = 720.00 + 432.00 + 81.00 = 1233.00\ \text{m}^3
+\qquad V_u = 1233.00 - 103.87 = 1129.13\ \text{m}^3
+$$
+
+**Excavación total** ($H_{\text{tot}} = 3.50$ m)
+
+$$
+L_t = 20.0 + 2(1.5)(3.50) = 30.50\ \text{m}, \qquad B_t = 12.0 + 10.50 = 22.50\ \text{m}
+$$
+
+$$
+A_1 = 240.00\ \text{m}^2, \quad A_2 = 686.25\ \text{m}^2, \quad A_m = (25.25)(17.25) = 435.56\ \text{m}^2
+$$
+
+$$
+V_{\text{exc}} = \frac{3.50}{6}\left(240.00 + 4(435.56) + 686.25\right) = 1556.63\ \text{m}^3
+$$
+
+**Verificación con tronco de pirámide**
+
+$$
+V_{\text{tronco}} = \frac{3.50}{3}\left(240.00 + 686.25 + \sqrt{240.00 \cdot 686.25}\right) = 1554.10\ \text{m}^3
+$$
+
+La diferencia es $-2.53$ m³ ($-0.16$ %): ambas bases no son semejantes, por eso el tronco queda corto.
+
+**Área de revestimiento**
+
+$$
+\begin{aligned}
+A_{\text{rev}} &= 240.00 + \left[(20.0+30.5) + (12.0+22.5)\right](3.50)(1.8028) \\
+&= 240.00 + 536.33 = 776.33\ \text{m}^2
+\end{aligned}
+$$
+
+| Concepto | Valor |
+|:--|--:|
+| $V_m$ | 103.87 m³ |
+| $V_{w}$ hasta NAME | 1233.00 m³ |
+| $V_u$ | 1129.13 m³ |
+| $V_{\text{exc}}$ prismoidal | 1556.63 m³ |
+| $V_{\text{tronco}}$ | 1554.10 m³ |
+| Diferencia relativa | $-0.16$ % |
+| $A_{\text{rev}}$ neta | 776.33 m² |
+
+El área neta es la que se compra en geomembrana; agregue 10 a 15 % por traslapes y anclajes.
+:::
+
+### Ejercicio 2 — Balance hídrico, Darcy y movimiento de tierras
+
+Se riega 12.0 ha con lámina neta de 5.5 mm/día, eficiencia de aplicación 85 %, durante 5 días.
+
+- Evaporación de bandeja 6.2 mm/día con $K_p = 0.75$ y área de espejo 1650 m².
+- Suelo con $k = 2.5\times10^{-6}$ cm/s, $e_{\text{arc}} = 0.40$ m, $h_{\text{med}} = 2.20$ m y área media de infiltración 1820 m².
+- Movimiento de tierras: relleno compactado requerido 2150 m³, banco disponible 2600 m³, $F_c = 0.88$, abundamiento 25 %.
+
+Calcule el volumen útil bruto, las pérdidas y el balance corte-relleno.
+
+::: {.callout-tip collapse="true" title="Pista y ecuaciones aplicables"}
+- Convierta la lámina neta a bruta dividiendo por la eficiencia: ese es el consumo diario del cultivo.
+- El área regada va en m² y la lámina en m/día para obtener m³/día.
+- En Darcy, el gradiente incluye el espesor de la capa de arcilla en el numerador: no use solo $h_{\text{med}}/e_{\text{arc}}$ (error típico de un orden de magnitud).
+- El banco requerido se obtiene del relleno compactado dividido por $F_c$, no al revés.
+:::
+
+::: {.callout-note collapse="true" title="Resolución paso a paso"}
+**Demanda de riego** (ecuación @eq-balance)
+
+$$
+\frac{L_n}{E_a} = \frac{5.5}{0.85} = 6.4706\ \text{mm/día}
+$$
+
+$$
+Q_{\text{día}} = 6.4706\times10^{-3}\frac{\text{m}}{\text{día}} \times 120\,000\ \text{m}^2 = 776.47\ \text{m}^3/\text{día}
+$$
+
+$$
+Q_{\text{riego}} = \frac{776.47}{86.4} = 8.987\ \text{L/s}, \qquad V_{\text{riego}} = 776.47(5) = 3882.35\ \text{m}^3
+$$
+
+**Evaporación**
+
+$$
+E = 6.2(0.75) = 4.65\ \text{mm/día} \;\Rightarrow\; V_{\text{evap}} = 4.65\times10^{-3}(1650)(5) = 38.36\ \text{m}^3
+$$
+
+**Infiltración** (Darcy)
+
+$$
+i = \frac{h_{\text{med}} + e_{\text{arc}}}{e_{\text{arc}}} = \frac{2.20+0.40}{0.40} = 6.50
+$$
+
+$$
+Q_{\text{inf}} = \left(2.5\times10^{-8}\ \text{m/s}\right)(6.50)(1820) = 2.958\times10^{-4}\ \text{m}^3/\text{s} = 0.296\ \text{L/s}
+$$
+
+$$
+V_{\text{inf}} = 2.958\times10^{-4}(86\,400)(5) = 127.76\ \text{m}^3
+$$
+
+**Volumen útil y pérdidas**
+
+$$
+V_{u,\text{bruto}} = 3882.35 + 38.36 + 127.76 = 4048.48\ \text{m}^3
+$$
+
+$$
+\text{Pérdidas} = 166.13\ \text{m}^3 = 4.28\ \%\ \text{del volumen de riego}
+$$
+
+**Balance corte-relleno**
+
+$$
+V_{B,\text{req}} = \frac{V_C}{F_c} = \frac{2150}{0.88} = 2443.18\ \text{m}^3
+$$
+
+$$
+\text{Excedente} = 2600 - 2443.18 = 156.82\ \text{m}^3
+$$
+
+$$
+V_{\text{suelto}} = 156.82(1+0.25) = 196.02\ \text{m}^3 \;\Rightarrow\; \frac{196.02}{10} = 19.6 \to 20\ \text{viajes}
+$$
+
+| Concepto | Valor |
+|:--|--:|
+| $Q_{\text{día}}$ | 776.47 m³/día |
+| $Q_{\text{riego}}$ | 8.987 L/s |
+| $V_{\text{riego}}$ | 3882.35 m³ |
+| $V_{\text{evap}}$ | 38.36 m³ |
+| $Q_{\text{inf}}$ | 0.296 L/s |
+| $V_{\text{inf}}$ | 127.76 m³ |
+| $V_{u,\text{bruto}}$ | 4048.48 m³ |
+| Pérdidas combinadas | 166.13 m³ (4.28 %) |
+| $V_{B,\text{req}}$ | 2443.18 m³ |
+| Excedente en banco | 156.82 m³ |
+| Suelto a desalojar | 196.02 m³ |
+| Volquetas de 10 m³ | 20 viajes |
+
+El excedente es pequeño: conviene ajustar el préstamo antes de movilizar transporte.
+:::
+
+### Ejercicio 3 — Estabilidad externa y ACI 350 de un muro en voladizo
+
+Muro en voladizo de un reservorio, por metro lineal:
+
+- $H_m = 3.00$ m, $t_w = 0.30$ m, $H_w = 2.70$ m, $BL = 0.30$ m.
+- $t_z = 0.40$ m, puntera $b_p = 0.60$ m, talón $b_t = 2.60$ m.
+- $\mu = 0.55$, $q_{\text{adm}} = 180$ kPa, $\gamma_c = 24$ kN/m³, $\gamma_w = 9.81$ kN/m³.
+- $f'_c = 28$ MPa, $f_y = 420$ MPa, $c_c = 50$ mm, armado Ø12 @ 125 mm.
+
+Verifique vuelco, deslizamiento, presiones de contacto y el armado por ACI 350.
+
+::: {.callout-tip collapse="true" title="Pista y ecuaciones aplicables"}
+- El muro contiene agua: el peso del agua sobre el talón es estabilizante y no debe omitirse.
+- El empuje hidrostático se aplica en la @eq-empuje y su brazo se mide desde el plano de apoyo: $y_h = t_z + H_w/3$.
+- Con la puntera hacia $+x$, los momentos se toman respecto a la arista inferior externa de la puntera.
+- La excentricidad sale de la @eq-excentricidad; si supera $B/6$, la presión mínima se vuelve negativa y el cálculo deja de ser válido.
+- En ACI 350 el momento de servicio se amplifica por $S_d$; use $d = t_w - c_c - d_b/2$.
+:::
+
+::: {.callout-note collapse="true" title="Resolución paso a paso"}
+**Geometría y pesos** (por metro lineal)
+
+$$
+B = 0.60 + 0.30 + 2.60 = 3.50\ \text{m}
+$$
+
+$$
+\begin{aligned}
+W_1 &= (0.30)(3.00)(24) = 21.60\ \text{kN/m}, &\quad x_1 &= 0.75\ \text{m} \\
+W_2 &= (3.50)(0.40)(24) = 33.60\ \text{kN/m}, &\quad x_2 &= 1.75\ \text{m} \\
+W_w &= (2.60)(2.70)(9.81) = 68.87\ \text{kN/m}, &\quad x_w &= 2.20\ \text{m}
+\end{aligned}
+$$
+
+$$
+\sum V_{\text{net}} = 21.60 + 33.60 + 68.87 = 124.07\ \text{kN/m}
+$$
+
+**Momentos estabilizantes respecto a la puntera**
+
+$$
+\sum M_{\text{est}} = 21.60(0.75) + 33.60(1.75) + 68.87(2.20) = 16.20 + 58.80 + 151.51 = 226.51\ \text{kN·m/m}
+$$
+
+**Empuje y vuelco**
+
+$$
+F_h = \tfrac{1}{2}(9.81)(2.70)^2 = 35.76\ \text{kN/m}, \qquad y_h = 0.40 + \frac{2.70}{3} = 1.30\ \text{m}
+$$
+
+$$
+M_{\text{volc}} = 35.76(1.30) = 46.49\ \text{kN·m/m}
+$$
+
+**Factores de seguridad**
+
+$$
+FS_v = \frac{226.51}{46.49} = 4.87 \ge 2.0 \quad \checkmark
+$$
+
+$$
+FS_d = \frac{0.55(124.07)}{35.76} = 1.91 \ge 1.5 \quad \checkmark
+$$
+
+**Excentricidad y presiones**
+
+$$
+x_R = \frac{226.51 - 46.49}{124.07} = 1.451\ \text{m}, \qquad e = 1.75 - 1.451 = 0.299\ \text{m}
+$$
+
+$$
+\frac{B}{6} = 0.583\ \text{m} \;\Rightarrow\; |e| \le \frac{B}{6} \quad \checkmark
+$$
+
+$$
+q_{\max} = \frac{124.07}{3.50}\left(1 + \frac{6(0.299)}{3.50}\right) = 53.62\ \text{kPa} \le 180\ \text{kPa} \quad \checkmark
+$$
+
+$$
+q_{\min} = 35.45\left(1 - 0.513\right) = 17.28\ \text{kPa} \ge 0 \quad \checkmark
+$$
+
+**ACI 350: factor de durabilidad**
+
+$$
+M_{\text{serv}} = \frac{(9.81)(2.70)^3}{6} = 32.18\ \text{kN·m/m}
+$$
+
+$$
+f_{s,\max} = \frac{45\,533}{1.35\sqrt{125^2 + 4(50+6)^2}} = 201.0\ \text{MPa}
+$$
+
+$$
+S_d = \frac{0.90(420)}{1.4(201.0)} = 1.344 \ge 1.0 \quad \checkmark
+$$
+
+**Solicitaciones mayoradas**
+
+$$
+M_{u,d} = 1.344(1.4)(32.18) = 60.53\ \text{kN·m/m}
+\qquad V_{u,d} = 1.344(1.4)(35.76) = 67.26\ \text{kN/m}
+$$
+
+**Cortante del hormigón** ($d = 300 - 50 - 6 = 244$ mm)
+
+$$
+\phi V_c = 0.75(0.17)\sqrt{28}(1000)(244)/1000 = 164.62\ \text{kN/m} \ge 67.26 \quad \checkmark
+$$
+
+**Acero por flexión**
+
+$$
+R_n = \frac{60.53\times10^{6}}{0.90(1000)(244)^2} = 1.130\ \text{MPa}
+$$
+
+$$
+\rho = \frac{0.85(28)}{420}\left(1 - \sqrt{1 - \frac{2(1.130)}{0.85(28)}}\right) = 0.002757
+$$
+
+$$
+A_{s,\text{req}} = 0.002757(1000)(244) = 672.7\ \text{mm}^2/\text{m}
+$$
+
+$$
+A_{s,\min} = 0.003(1000)(300) = 900\ \text{mm}^2/\text{m}, \qquad A_{s,\text{prov}} = 113.1\frac{1000}{125} = 904.8\ \text{mm}^2/\text{m}
+$$
+
+| Verificación | Resultado | Criterio | Estado |
+|:--|--:|--:|:--:|
+| $FS_v$ | 4.87 | $\ge 2.0$ | CUMPLE |
+| $FS_d$ | 1.91 | $\ge 1.5$ | CUMPLE |
+| $e$ | 0.299 m | $\le 0.583$ m | CUMPLE |
+| $q_{\max}$ | 53.62 kPa | $\le 180$ kPa | CUMPLE |
+| $q_{\min}$ | 17.28 kPa | $\ge 0$ | CUMPLE |
+
+| Concepto ACI 350 | Valor |
+|:--|--:|
+| $M_{\text{serv}}$ | 32.18 kN·m/m |
+| $f_{s,\max}$ | 201.0 MPa |
+| $S_d$ | 1.344 |
+| $M_{u,d}$ | 60.53 kN·m/m |
+| $V_{u,d}$ | 67.26 kN/m |
+| $\phi V_c$ | 164.62 kN/m |
+| $A_{s,\text{req}}$ | 672.7 mm²/m |
+| $A_{s,\min}$ | 900 mm²/m |
+| $A_{s,\text{prov}}$ (Ø12 @ 125) | 904.8 mm²/m |
+
+Rige la cuantía mínima (900 mm²/m). El armado propuesto la supera por poco, así que no conviene separar más las barras: Ø12 @ 125 mm es el límite práctico.
+:::
+
+### Ejercicio 4 — Análisis paramétrico y transición sísmica
+
+**Parte A.** Reservorio excavado de $V_u = 1000$ m³, talud $z = 2.0$, $BL = 0.40$ m y evaporación real 5.0 mm/día.
+
+Para cada profundidad de agua, obtenga la planta y evalúe la pérdida mensual:
+
+$$
+L_b = -zH_w + \sqrt{\frac{V_u}{H_w} - \frac{1}{3}z^2H_w^2}
+$$ {#eq-despeje}
+
+**Parte B.** Muro con $B = 3.50$ m, $L = 16.0$ m y $S_d = 1.344$. Estudie el efecto de la altura de agua sobre la estabilidad y los parámetros sísmicos.
+
+::: {.callout-tip collapse="true" title="Pista y ecuaciones aplicables"}
+- En la parte A, la planta cuadrada se obtiene despejando $L_b$ de la @eq-cubica con $L = B$; el área de espejo es $L_w^2$ y la huella en corona crece con $2z\,BL$.
+- Compare las pérdidas como fracción del volumen útil, no en m³ absolutos.
+- En la parte B, todo el peso estabilizante y el empuje crecen con $H_w$, pero no al mismo ritmo: busque la altura donde cada criterio se iguala a su límite.
+- Para los parámetros sísmicos use la @eq-wi y la @eq-wc; $L/H_w$ grande implica masa convectiva dominante.
+:::
+
+::: {.callout-note collapse="true" title="Resolución paso a paso"}
+**Parte A: despeje de la planta**
+
+Para $H_w = 2.00$ m:
+
+$$
+L_b = -2(2.00) + \sqrt{\frac{1000}{2.00} - \frac{1}{3}(2.0)^2(2.00)^2} = -4.00 + 22.241 = 18.24\ \text{m}
+$$
+
+$$
+L_w = 18.24 + 2(2.0)(2.00) = 26.24\ \text{m}, \qquad L_{\text{cor}} = 26.24 + 2(2.0)(0.40) = 27.84\ \text{m}
+$$
+
+$$
+A_{\text{esp}} = 26.24^2 = 688.6\ \text{m}^2, \qquad V_{\text{evap,30d}} = 5\times10^{-3}(688.6)(30) = 103.3\ \text{m}^3
+$$
+
+| $H_w$ (m) | $L_b$ (m) | $L_w$ (m) | $L_{\text{cor}}$ (m) | $A_{\text{esp}}$ (m²) | $A_{\text{huella}}$ (m²) | $V_{\text{evap,30d}}$ (m³) | Pérdida mensual |
+|--:|--:|--:|--:|--:|--:|--:|--:|
+| 2.00 | 18.24 | 26.24 | 27.84 | 688.6 | 775.1 | 103.3 | 10.33 % |
+| 2.50 | 14.79 | 24.79 | 26.39 | 614.6 | 696.5 | 92.2 | 9.22 % |
+| 3.00 | 11.93 | 23.93 | 25.53 | 572.4 | 651.6 | 85.9 | 8.59 % |
+| 3.50 | 9.41 | 23.41 | 25.01 | 548.2 | 625.6 | 82.2 | 8.22 % |
+
+Profundizar de 2.00 a 3.50 m reduce la huella 19.3 % y la evaporación mensual 20.4 %; sobre 3.00 m la ganancia es marginal.
+
+**Parte B: estabilidad en función de la altura**
+
+Con el mismo modelo del ejercicio 3 ($\gamma_c = 24$, $\gamma_w = 9.81$, agua sobre el talón, subdrenaje verificado):
+
+| $H_w$ (m) | $F_h$ (kN/m) | $M_{u,d}$ (kN·m/m) | $FS_v$ | $FS_d$ | $e$ (m) | $q_{\max}$ (kPa) | $q_{\min}$ (kPa) | Estado |
+|--:|--:|--:|--:|--:|--:|--:|--:|:--|
+| 2.00 | 19.62 | 24.61 | 8.95 | 2.98 | 0.184 | 39.93 | 20.76 | CUMPLE |
+| 2.50 | 30.66 | 48.07 | 5.69 | 2.13 | 0.258 | 49.03 | 18.95 | CUMPLE |
+| 3.00 | 44.15 | 83.06 | 3.94 | 1.64 | 0.372 | 61.62 | 13.65 | CUMPLE |
+| 3.50 | 60.09 | 131.90 | 2.88 | 1.32 | 0.523 | 78.29 | 4.27 | FALLA $FS_d$ |
+
+**Alturas críticas**
+
+| Modo de fallo | $H_{w,\text{crit}}$ |
+|:--|--:|
+| Deslizamiento ($FS_d = 1.50$) | 3.20 m |
+| Salida del tercio medio ($e = B/6$) | 3.67 m |
+| Vuelco ($FS_v = 2.00$) | 4.19 m |
+
+El deslizamiento gobierna. Superar $H_w = 3.20$ m exige dentellón de cortante o talón más amplio, no más acero en la pantalla.
+
+**Parámetros sísmicos** ($L = 16.0$ m)
+
+| $H_w$ (m) | $L/H_w$ | $W_i/W_L$ | $W_c/W_L$ | $h_i/H_w$ | $h_c/H_w$ |
+|--:|--:|--:|--:|--:|--:|
+| 2.00 | 8.00 | 0.144 | 0.793 | 0.375 | 0.506 |
+| 2.50 | 6.40 | 0.180 | 0.772 | 0.375 | 0.510 |
+| 3.00 | 5.33 | 0.216 | 0.749 | 0.375 | 0.514 |
+| 3.50 | 4.57 | 0.252 | 0.723 | 0.375 | 0.519 |
+
+La masa convectiva domina en todos los casos (0.72 a 0.79 de $W_L$), pero al subir el nivel crece la masa impulsiva: el cortante basal aumenta aunque el porcentaje convectivo baje. El oleaje convectivo debe cubrirse con el borde libre de la @eq-ola.
+:::
+
+## 5. Errores frecuentes
+
+- **Fórmula volumétrica mal elegida**
+  - Promediar solo las áreas extremas sobrestima el volumen en plantas alargadas.
+  - El tronco de pirámide subestima si las bases rectangulares no son semejantes.
+- **Olvidar los estados del suelo**
+  - Banco, suelto y compactado no son intercambiables: aplique $F_c < 1$ y abundamiento $E > 0$.
+- **Incompatibilidad de unidades**
+  - $k$ en cm/s, lámina en mm/día y $q_{\text{adm}}$ en kgf/cm² producen errores de dos órdenes de magnitud.
+- **Gradiente de Darcy incompleto**
+  - Use $i = (h_{\text{med}} + e_{\text{arc}})/e_{\text{arc}}$, no $h_{\text{med}}/e_{\text{arc}}$.
+- **Diseñar el muro como edificación convencional**
+  - Omitir $S_d$ reduce el acero requerido entre 25 y 50 %.
+  - Ignorar $U_{\text{sub}}$.
+  - Confundir brazos de palanca: $y_h = t_z + H_w/3$ para estabilidad externa, $H_w/3$ para el empotramiento de la pantalla.
+
+## 6. Calculadora interactiva
+
+Ajuste los datos y presione **Calcular**. Los valores iniciales reproducen los ejercicios 2 y 3.
+
+```{=html}
+<style>
+.calc { border: 1px solid #d0d7de; border-radius: 12px; padding: 1rem; margin: 1.25rem 0; background: #fff; }
+.calc h3 { font-size: 1.05rem; margin: 0 0 .75rem; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem .8rem; }
+.calc-grid label { display: flex; flex-direction: column; font-size: .82rem; gap: .2rem; color: #334155; }
+.calc-grid input, .calc-grid select { padding: .45rem .5rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: .95rem; width: 100%; }
+.calc-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0 .5rem; }
+.calc button { padding: .7rem 1.1rem; border-radius: 10px; border: none; background: #1f6feb; color: #fff; font-weight: 600; font-size: .95rem; cursor: pointer; }
+.calc button.ghost { background: #eef2f7; color: #1f3b63; }
+.calc-out { margin-top: .5rem; }
+.calc-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.calc-row { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-bottom: 1px solid #eef2f7; font-size: .88rem; }
+.calc-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.calc-flag { display: inline-block; padding: .1rem .45rem; border-radius: 6px; font-weight: 700; font-size: .8rem; }
+.ok { background: #dcfce7; color: #166534; }
+.bad { background: #fee2e2; color: #991b1b; }
+.warn { background: #fef3c7; color: #92400e; }
+</style>
+
+<div class="calc" id="calc1">
+  <h3>Módulo 1 · Reservorio en terreno natural</h3>
+  <div class="calc-grid">
+    <label>L_b (m)<input id="m1-lb" type="number" step="0.1" value="20"></label>
+    <label>B_b (m)<input id="m1-bb" type="number" step="0.1" value="12"></label>
+    <label>Talud z (H:1V)<input id="m1-z" type="number" step="0.1" value="1.5"></label>
+    <label>h_m (m)<input id="m1-hm" type="number" step="0.05" value="0.4"></label>
+    <label>h_u (m)<input id="m1-hu" type="number" step="0.05" value="2.6"></label>
+    <label>BL (m)<input id="m1-bl" type="number" step="0.05" value="0.5"></label>
+    <label>Área regada (ha)<input id="m1-ac" type="number" step="0.5" value="12"></label>
+    <label>L_n (mm/día)<input id="m1-ln" type="number" step="0.1" value="5.5"></label>
+    <label>E_a (%)<input id="m1-ea" type="number" step="1" value="85"></label>
+    <label>t (días)<input id="m1-t" type="number" step="1" value="5"></label>
+    <label>E_pan (mm/día)<input id="m1-ep" type="number" step="0.1" value="6.2"></label>
+    <label>K_p<input id="m1-kp" type="number" step="0.05" value="0.75"></label>
+    <label>k (cm/s)<input id="m1-k" type="number" step="0.1" value="0.0000025"></label>
+    <label>e_arc (m)<input id="m1-earc" type="number" step="0.05" value="0.4"></label>
+    <label>h_med (m)<input id="m1-hmed" type="number" step="0.1" value="2.2"></label>
+    <label>A_esp (m²)<input id="m1-aesp" type="number" step="10" value="1650"></label>
+    <label>A_m (m²)<input id="m1-am" type="number" step="10" value="1820"></label>
+    <label>Relleno compactado (m³)<input id="m1-vc" type="number" step="50" value="2150"></label>
+    <label>V_B disponible (m³)<input id="m1-vb" type="number" step="50" value="2600"></label>
+    <label>F_c<input id="m1-fc" type="number" step="0.01" value="0.88"></label>
+    <label>Abundamiento E (%)<input id="m1-e" type="number" step="1" value="25"></label>
+  </div>
+  <div class="calc-actions">
+    <button type="button" data-calc="m1">Calcular</button>
+    <button type="button" class="ghost" data-geo="m1">Áreas desde la geometría</button>
+  </div>
+  <div id="out-m1" class="calc-out" aria-live="polite"></div>
+</div>
+
+<div class="calc" id="calc2">
+  <h3>Módulo 2 · Muro de hormigón armado (ACI 350 / 350.3)</h3>
+  <div class="calc-grid">
+    <label>H_m (m)<input id="m2-hm" type="number" step="0.1" value="3"></label>
+    <label>H_w (m)<input id="m2-hw" type="number" step="0.1" value="2.7"></label>
+    <label>t_w (m)<input id="m2-tw" type="number" step="0.05" value="0.3"></label>
+    <label>t_z (m)<input id="m2-tz" type="number" step="0.05" value="0.4"></label>
+    <label>b_p (m)<input id="m2-bp" type="number" step="0.05" value="0.6"></label>
+    <label>b_t (m)<input id="m2-bt" type="number" step="0.05" value="2.6"></label>
+    <label>L (m)<input id="m2-l" type="number" step="0.5" value="16"></label>
+    <label>μ<input id="m2-mu" type="number" step="0.05" value="0.55"></label>
+    <label>q_adm (kPa)<input id="m2-qadm" type="number" step="10" value="180"></label>
+    <label>f'c (MPa)<input id="m2-fc" type="number" step="1" value="28"></label>
+    <label>f_y (MPa)<input id="m2-fy" type="number" step="10" value="420"></label>
+    <label>c_c (mm)<input id="m2-cc" type="number" step="5" value="50"></label>
+    <label>d_b (mm)<input id="m2-db" type="number" step="1" value="12"></label>
+    <label>s (mm)<input id="m2-s" type="number" step="5" value="125"></label>
+    <label>γ_c (kN/m³)<input id="m2-gc" type="number" step="0.5" value="24"></label>
+    <label>Exposición
+      <select id="m2-exp">
+        <option value="45533">Normal</option>
+        <option value="38528">Severa</option>
+      </select>
+    </label>
+  </div>
+  <div class="calc-actions">
+    <button type="button" data-calc="m2">Calcular</button>
+  </div>
+  <div id="out-m2" class="calc-out" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  const GW = 9.81;
+  const val = (id) => parseFloat(document.getElementById(id).value);
+  const f2 = (x) => (Number.isFinite(x) ? x.toFixed(2) : "—");
+  const f3 = (x) => (Number.isFinite(x) ? x.toFixed(3) : "—");
+
+  function tabla(filas) {
+    return '<div class="calc-table">' + filas.map(function (r) {
+      return '<div class="calc-row"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function calcularM1() {
+    const Lb = val('m1-lb'), Bb = val('m1-bb'), z = val('m1-z');
+    const hm = val('m1-hm'), hu = val('m1-hu'), BL = val('m1-bl');
+    const Ac = val('m1-ac') * 1e4, Ln = val('m1-ln'), Ea = val('m1-ea') / 100, t = val('m1-t');
+    const Ep = val('m1-ep'), Kp = val('m1-kp'), k = val('m1-k') / 100;
+    const earc = val('m1-earc'), hmed = val('m1-hmed');
+    const Aesp = val('m1-aesp'), Am = val('m1-am'), Vc = val('m1-vc');
+    const VB = val('m1-vb'), Fc = val('m1-fc'), E = val('m1-e') / 100;
+    const out = document.getElementById('out-m1');
+
+    if (![Lb, Bb, z, hm, hu, BL, Ac, Ln, Ea, t, Ep, Kp, k, earc, hmed, Aesp, Am, Vc, VB, Fc].every(Number.isFinite) || Ea <= 0 || earc <= 0) {
+      out.innerHTML = '<span class="calc-flag bad">Revise los datos</span>';
+      return;
+    }
+
+    const Hw = hm + hu, Htot = Hw + BL;
+    const Vf = (H) => Lb * Bb * H + z * (Lb + Bb) * H * H + (4 / 3) * z * z * H * H * H;
+    const Vm = Vf(hm), Vw = Vf(Hw), Vu = Vw - Vm;
+    const Lt = Lb + 2 * z * Htot, Bt = Bb + 2 * z * Htot;
+    const A1 = Lb * Bb, A2 = Lt * Bt, Amg = (Lb + z * Htot) * (Bb + z * Htot);
+    const Vexc = Htot / 6 * (A1 + 4 * Amg + A2);
+    const Arev = Lb * Bb + ((Lb + Lt) + (Bb + Bt)) * Htot * Math.sqrt(1 + z * z);
+    const Qdia = (Ln / Ea) / 1000 * Ac;
+    const Vriego = Qdia * t;
+    const Vevap = Ep * Kp / 1000 * Aesp * t;
+    const Vinf = k * ((hmed + earc) / earc) * Am * t * 86400;
+    const Vutil = Vriego + Vevap + Vinf;
+    const VBre = Vc / Fc;
+    const exc = VB - VBre;
+    const suelto = Math.max(exc, 0) * (1 + E);
+    const viajes = Math.ceil(suelto / 10);
+
+    const alertas = [];
+    alertas.push(BL < 0.30
+      ? '<span class="calc-flag bad">BL = ' + f2(BL) + ' m &lt; 0.30 m</span>'
+      : '<span class="calc-flag ok">BL = ' + f2(BL) + ' m cumple</span>');
+    alertas.push(k > 1e-9
+      ? '<span class="calc-flag warn">k &gt; 1e-9 m/s: revestimiento obligatorio</span>'
+      : '<span class="calc-flag ok">k admisible para arcilla compactada</span>');
+
+    out.innerHTML = tabla([
+      ['H_w / H_tot', f2(Hw) + ' / ' + f2(Htot) + ' m'],
+      ['Volumen muerto', f2(Vm) + ' m³'],
+      ['Volumen útil', f2(Vu) + ' m³'],
+      ['Excavación total (prismoidal)', f2(Vexc) + ' m³'],
+      ['Revestimiento neto', f2(Arev) + ' m²'],
+      ['Caudal de riego', f2(Qdia / 86.4) + ' L/s'],
+      ['V riego / evaporación / infiltración', f2(Vriego) + ' / ' + f2(Vevap) + ' / ' + f2(Vinf) + ' m³'],
+      ['Volumen útil bruto', f2(Vutil) + ' m³'],
+      ['Pérdidas', f2(Vevap + Vinf) + ' m³ (' + f2((Vevap + Vinf) / Math.max(Vriego, 1e-9) * 100) + ' %)'],
+      ['Banco requerido (V_C / F_c)', f2(VBre) + ' m³'],
+      [exc >= 0 ? 'Excedente en banco' : 'Déficit en banco', f2(Math.abs(exc)) + ' m³'],
+      ['Suelto a transportar', f2(suelto) + ' m³'],
+      ['Volquetas de 10 m³', viajes + ' viajes']
+    ]) + '<p style="margin-top:.6rem">' + alertas.join(' ') + '</p>';
+  }
+
+  function calcularM2() {
+    const Hm = val('m2-hm'), Hw = val('m2-hw'), tw = val('m2-tw'), tz = val('m2-tz');
+    const bp = val('m2-bp'), bt = val('m2-bt'), L = val('m2-l');
+    const mu = val('m2-mu'), qadm = val('m2-qadm');
+    const fc = val('m2-fc'), fy = val('m2-fy'), cc = val('m2-cc'), db = val('m2-db'), s = val('m2-s');
+    const gc = val('m2-gc'), Cexp = parseFloat(document.getElementById('m2-exp').value);
+    const out = document.getElementById('out-m2');
+
+    if (![Hm, Hw, tw, tz, bp, bt, L, mu, qadm, fc, fy, cc, db, s, gc].every(Number.isFinite) || tw <= 0 || s <= 0 || fy <= 0 || fc <= 0) {
+      out.innerHTML = '<span class="calc-flag bad">Revise los datos</span>';
+      return;
+    }
+
+    const B = bp + tw + bt;
+    const W1 = tw * Hm * gc, W2 = B * tz * gc, Ww = bt * Hw * GW;
+    const Vnet = W1 + W2 + Ww;
+    const Mest = W1 * (bp + tw / 2) + W2 * (B / 2) + Ww * (bp + tw + bt / 2);
+    const Fh = 0.5 * GW * Hw * Hw;
+    const yh = tz + Hw / 3;
+    const Mvol = Fh * yh;
+    const FSv = Mest / Mvol;
+    const FSd = mu * Vnet / Fh;
+    const xR = (Mest - Mvol) / Vnet;
+    const e = B / 2 - xR;
+    const qmax = Vnet / B * (1 + 6 * e / B);
+    const qmin = Vnet / B * (1 - 6 * e / B);
+
+    const Mserv = GW * Math.pow(Hw, 3) / 6;
+    const beta = tw < 0.40 ? 1.35 : 1.20;
+    const fsmax = Cexp / (beta * Math.sqrt(s * s + 4 * Math.pow(cc + db / 2, 2)));
+    const Sd = 0.90 * fy / (1.4 * fsmax);
+    const Mud = Sd * 1.4 * Mserv;
+    const Vud = Sd * 1.4 * Fh;
+    const d = tw * 1000 - cc - db / 2;
+    const phiVc = 0.75 * 0.17 * Math.sqrt(fc) * 1000 * d / 1000;
+    const Rn = Mud * 1e6 / (0.90 * 1000 * d * d);
+    const disc = 1 - 2 * Rn / (0.85 * fc);
+    const rho = disc > 0 ? (0.85 * fc / fy) * (1 - Math.sqrt(disc)) : NaN;
+    const Asreq = rho * 1000 * d;
+    const Asprov = Math.PI * db * db / 4 * 1000 / s;
+    const Asmin = 0.003 * 1000 * (tw * 1000);
+
+    const r = L / Hw, a = 3.16 * Hw / L;
+    const Wi = Math.tanh(0.866 * r) / (0.866 * r);
+    const Wc = 0.264 * r * Math.tanh(a);
+    const hi = r < 1.333 ? 0.5 - 0.09375 * r : 0.375;
+    const hc = 1 - (Math.cosh(a) - 1) / (a * Math.sinh(a));
+
+    const chips = [];
+    chips.push(FSv >= 2.0 ? '<span class="calc-flag ok">Vuelco OK</span>' : '<span class="calc-flag bad">Vuelco FALLA</span>');
+    chips.push(FSd >= 1.5 ? '<span class="calc-flag ok">Deslizamiento OK</span>' : '<span class="calc-flag bad">Deslizamiento FALLA</span>');
+    chips.push(Math.abs(e) <= B / 6 ? '<span class="calc-flag ok">e OK</span>' : '<span class="calc-flag bad">e FALLA</span>');
+    chips.push(qmax <= qadm && qmin >= 0 ? '<span class="calc-flag ok">Presiones OK</span>' : '<span class="calc-flag bad">Presiones FALLA</span>');
+    chips.push(phiVc >= Vud ? '<span class="calc-flag ok">Cortante OK</span>' : '<span class="calc-flag bad">Cortante FALLA</span>');
+    chips.push(Asprov >= Math.max(Asreq, Asmin) ? '<span class="calc-flag ok">Acero OK</span>' : '<span class="calc-flag bad">Acero insuficiente</span>');
+
+    out.innerHTML = tabla([
+      ['B (b_p + t_w + b_t)', f2(B) + ' m'],
+      ['Pesos W1 / W2 / W_w', f2(W1) + ' / ' + f2(W2) + ' / ' + f2(Ww) + ' kN/m'],
+      ['ΣV_net', f2(Vnet) + ' kN/m'],
+      ['ΣM_est / M_volc', f2(Mest) + ' / ' + f2(Mvol) + ' kN·m/m'],
+      ['F_h / y_h', f2(Fh) + ' kN/m / ' + f2(yh) + ' m'],
+      ['FS_v / FS_d', f2(FSv) + ' / ' + f2(FSd)],
+      ['x_R / e / B/6', f2(xR) + ' / ' + f3(e) + ' / ' + f2(B / 6) + ' m'],
+      ['q_max / q_min', f2(qmax) + ' / ' + f2(qmin) + ' kPa'],
+      ['M_serv', f2(Mserv) + ' kN·m/m'],
+      ['f_s,max / S_d', f2(fsmax) + ' MPa / ' + f3(Sd)],
+      ['M_u,d / V_u,d', f2(Mud) + ' kN·m/m / ' + f2(Vud) + ' kN/m'],
+      ['d / φV_c', f2(d) + ' mm / ' + f2(phiVc) + ' kN/m'],
+      ['A_s,req / A_s,mín / A_s,prov', f2(Asreq) + ' / ' + f2(Asmin) + ' / ' + f2(Asprov) + ' mm²/m'],
+      ['Sismo: W_i/W_L / W_c/W_L', f3(Wi) + ' / ' + f3(Wc)],
+      ['Sismo: h_i/H_w / h_c/H_w', f3(hi) + ' / ' + f3(hc)]
+    ]) + '<p style="margin-top:.6rem">' + chips.join(' ') + '</p>';
+  }
+
+  document.querySelectorAll('[data-calc]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.dataset.calc === 'm1' ? calcularM1() : calcularM2();
+    });
+  });
+
+  const geo = document.querySelector('[data-geo="m1"]');
+  if (geo) {
+    geo.addEventListener('click', function () {
+      const Lb = val('m1-lb'), Bb = val('m1-bb'), z = val('m1-z');
+      const Hw = val('m1-hm') + val('m1-hu');
+      document.getElementById('m1-aesp').value = Math.round(Math.pow(Lb + 2 * z * Hw, 2));
+      document.getElementById('m1-am').value = Math.round((Lb + z * Hw) * (Bb + z * Hw));
+      calcularM1();
+    });
+  }
+
+  calcularM1();
+  calcularM2();
+})();
+</script>
+```

@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 930" width="640" height="930" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Esquema de reservorio en terreno natural y muro de hormigón armado</title>
+  <desc id="desc">Panel A: corte de un reservorio excavado con taludes, volumen muerto, nivel de aguas máximas y borde libre. Panel B: muro en voladizo con empuje hidrostático, pesos estabilizantes, excentricidad y distribución de presiones de contacto.</desc>
+
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <style>
+    .t { font-family: "Segoe UI", system-ui, sans-serif; font-size: 15px; fill: #0f172a; }
+    .s { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; fill: #334155; }
+    .ttl { font-family: "Segoe UI", system-ui, sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .dim { stroke: #64748b; stroke-width: 1; fill: none; marker-start: url(#ar); marker-end: url(#ar); }
+    .ext { stroke: #94a3b8; stroke-width: 1; fill: none; }
+    .dash { stroke: #64748b; stroke-width: 1; stroke-dasharray: 5 4; fill: none; }
+    .ln { stroke: #334155; stroke-width: 2; fill: none; }
+  </style>
+
+  <!-- ===================== PANEL A ===================== -->
+  <text class="ttl" x="40" y="66">A. Reservorio en terreno natural</text>
+
+  <!-- rasante -->
+  <line x1="140" y1="210" x2="420" y2="210" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="s" x="96" y="205">rasante</text>
+
+  <!-- cuerpo del reservorio -->
+  <polyline points="195,210 230,405 370,405 405,210" fill="none" stroke="#8c5a2b" stroke-width="3"/>
+  <polygon points="199.2,238 400.8,238 370,405 230,405" fill="#bfe3f7" opacity="0.9"/>
+  <polygon points="225.7,381 374.3,381 370,405 230,405" fill="#d8cfc4"/>
+  <polygon points="228.9,399 371.1,399 370,405 230,405" fill="#b45309" opacity="0.55"/>
+  <line x1="225.7" y1="381" x2="374.3" y2="381" stroke="#a16207" stroke-width="2"/>
+
+  <!-- niveles -->
+  <line x1="196" y1="238" x2="405" y2="238" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text class="s" x="300" y="233" fill="#1d4ed8" text-anchor="middle">NAME</text>
+
+  <!-- ola por viento -->
+  <line x1="230" y1="238" x2="230" y2="229" stroke="#0f172a" stroke-width="2" marker-end="url(#arw)"/>
+  <text class="s" x="236" y="227">h_w</text>
+
+  <!-- evaporacion -->
+  <line x1="380" y1="236" x2="380" y2="212" stroke="#0f172a" stroke-width="2" marker-end="url(#arw)"/>
+  <text class="t" x="374" y="226" text-anchor="end">E_real</text>
+
+  <!-- cotas horizontales -->
+  <line class="ext" x1="195" y1="210" x2="195" y2="185"/>
+  <line class="ext" x1="405" y1="210" x2="405" y2="185"/>
+  <line class="dim" x1="195" y1="188" x2="405" y2="188"/>
+  <text class="t" x="300" y="181" text-anchor="middle">B_cor = 30.5 m</text>
+
+  <line class="dim" x1="199.2" y1="254" x2="400.8" y2="254"/>
+  <text class="t" x="300" y="272" text-anchor="middle">B_w = 29.0 m</text>
+
+  <text class="t" x="300" y="345" text-anchor="middle">h_u = 2.60 m</text>
+
+  <line class="ext" x1="230" y1="405" x2="230" y2="458"/>
+  <line class="ext" x1="370" y1="405" x2="370" y2="458"/>
+  <line class="dim" x1="230" y1="455" x2="370" y2="455"/>
+  <text class="t" x="300" y="478" text-anchor="middle">B_b = 20.0 m</text>
+
+  <!-- infiltracion -->
+  <line x1="300" y1="405" x2="300" y2="431" stroke="#0f172a" stroke-width="2" marker-end="url(#arw)"/>
+  <text class="t" x="306" y="427">Q_inf</text>
+
+  <!-- cotas verticales -->
+  <line class="ext" x1="405" y1="210" x2="468" y2="210"/>
+  <line class="ext" x1="400.8" y1="238" x2="468" y2="238"/>
+  <line class="dim" x1="465" y1="210" x2="465" y2="238"/>
+  <text class="t" x="472" y="204">BL = 0.50 m</text>
+
+  <line class="ext" x1="370" y1="405" x2="440" y2="405"/>
+  <line class="dim" x1="437" y1="210" x2="437" y2="405"/>
+  <text class="t" x="430" y="307" text-anchor="middle" transform="rotate(-90 430 307)">H_tot = 3.50 m</text>
+
+  <line class="ext" x1="405" y1="238" x2="523" y2="238"/>
+  <line class="ext" x1="370" y1="405" x2="523" y2="405"/>
+  <line class="dim" x1="520" y1="238" x2="520" y2="405"/>
+  <text class="t" x="513" y="321" text-anchor="middle" transform="rotate(-90 513 321)">H_w = 3.00 m</text>
+
+  <!-- talud -->
+  <line class="ext" x1="170" y1="300" x2="206" y2="300"/>
+  <text class="t" x="46" y="296">talud 1.5H : 1V</text>
+
+  <!-- estratos -->
+  <line class="ext" x1="154" y1="382" x2="224" y2="392"/>
+  <text class="t" x="46" y="379">h_m = 0.40 m</text>
+
+  <line class="ext" x1="140" y1="404" x2="236" y2="403"/>
+  <text class="t" x="46" y="408">e_arc (arcilla)</text>
+
+  <!-- ===================== PANEL B ===================== -->
+  <line x1="40" y1="470" x2="600" y2="470" stroke="#cbd5e1" stroke-width="1"/>
+  <text class="ttl" x="40" y="500">B. Muro de hormigón armado en voladizo</text>
+
+  <!-- agua embalsada -->
+  <polygon points="253,547.8 435,547.8 435,715.2 253,715.2" fill="#bfe3f7" opacity="0.8"/>
+
+  <!-- diagrama de empuje hidrostatico -->
+  <polygon points="253,547.8 253,715.2 203,715.2" fill="#64748b" opacity="0.18"/>
+  <text class="s" x="150" y="700" text-anchor="end">empuje hidrostático</text>
+
+  <!-- estructura -->
+  <rect x="190" y="715.2" width="245" height="24.8" fill="#e5e7eb" stroke="#334155" stroke-width="2"/>
+  <rect x="232" y="529.2" width="21" height="186" fill="#e5e7eb" stroke="#334155" stroke-width="2"/>
+
+  <line x1="250" y1="547.8" x2="445" y2="547.8" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text class="s" x="330" y="542" fill="#1d4ed8">NAME</text>
+
+  <!-- brazo del empuje -->
+  <line x1="230" y1="659.4" x2="230" y2="715.2" stroke="#64748b" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="253" y1="659.4" x2="196" y2="659.4" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arw)"/>
+  <text class="t" x="40" y="652">F_h = 35.76 kN/m</text>
+  <text class="s" x="40" y="670">y_h = 1.30 m</text>
+
+  <!-- pesos -->
+  <line x1="242" y1="585" x2="242" y2="612" stroke="#0f172a" stroke-width="2" marker-end="url(#arw)"/>
+  <text class="s" x="236" y="600" text-anchor="end">W_1</text>
+
+  <line x1="300" y1="678" x2="300" y2="706" stroke="#0f172a" stroke-width="2" marker-end="url(#arw)"/>
+  <text class="s" x="304" y="672">W_2</text>
+
+  <line x1="340" y1="618" x2="340" y2="646" stroke="#0f172a" stroke-width="2" marker-end="url(#arw)"/>
+  <text class="s" x="346" y="612">W_w</text>
+
+  <!-- subpresion -->
+  <line x1="405" y1="715.2" x2="405" y2="697" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <text class="s" x="411" y="703">U_sub = 0</text>
+
+  <!-- excentricidad -->
+  <circle cx="291.6" cy="740" r="3.5" fill="#b91c1c"/>
+  <line x1="291.6" y1="700" x2="291.6" y2="740" stroke="#b91c1c" stroke-width="1" stroke-dasharray="4 3"/>
+  <text class="s" x="286" y="694" fill="#b91c1c" text-anchor="end">x_R</text>
+  <line class="dim" x1="291.6" y1="700" x2="312.5" y2="700"/>
+  <text class="s" x="318" y="690">e = 0.30 m</text>
+
+  <!-- cotas del muro -->
+  <line class="ext" x1="435" y1="529.2" x2="473" y2="529.2"/>
+  <line class="ext" x1="435" y1="715.2" x2="473" y2="715.2"/>
+  <line class="dim" x1="470" y1="529.2" x2="470" y2="715.2"/>
+  <text class="t" x="462" y="622" text-anchor="middle" transform="rotate(-90 462 622)">H_m = 3.00 m</text>
+
+  <line class="ext" x1="435" y1="547.8" x2="523" y2="547.8"/>
+  <line class="ext" x1="435" y1="715.2" x2="523" y2="715.2"/>
+  <line class="dim" x1="520" y1="547.8" x2="520" y2="715.2"/>
+  <text class="t" x="512" y="640" text-anchor="middle" transform="rotate(-90 512 640)">H_w = 2.70 m</text>
+
+  <line class="ext" x1="435" y1="529.2" x2="563" y2="529.2"/>
+  <line class="dim" x1="560" y1="529.2" x2="560" y2="547.8"/>
+  <text class="t" x="560" y="521" text-anchor="middle">BL = 0.30 m</text>
+
+  <line class="ext" x1="168" y1="715.2" x2="190" y2="715.2"/>
+  <line class="ext" x1="168" y1="740" x2="190" y2="740"/>
+  <line class="dim" x1="165" y1="715.2" x2="165" y2="740"/>
+  <text class="t" x="158" y="732" text-anchor="end">t_z = 0.40 m</text>
+
+  <!-- presiones de contacto -->
+  <polygon points="190,740 435,740 435,754 190,788" fill="#fde68a" opacity="0.85" stroke="#b45309" stroke-width="1.5"/>
+  <line class="ext" x1="150" y1="766" x2="188" y2="782"/>
+  <text class="t" x="60" y="762">q_max = 53.6 kPa</text>
+  <text class="t" x="445" y="758">q_min = 17.3 kPa</text>
+
+  <!-- cota B -->
+  <line class="ext" x1="190" y1="740" x2="190" y2="803"/>
+  <line class="ext" x1="435" y1="740" x2="435" y2="803"/>
+  <line class="dim" x1="190" y1="800" x2="435" y2="800"/>
+  <text class="t" x="312" y="822" text-anchor="middle">B = 3.50 m</text>
+
+  <text class="s" x="190" y="846">B = b_p + t_w + b_t = 0.60 + 0.30 + 2.60 m</text>
+
+  <!-- pie -->
+  <line x1="40" y1="866" x2="600" y2="866" stroke="#cbd5e1" stroke-width="1"/>
+  <text class="s" x="40" y="888">A_s = Ø12 @ 125 mm (904.8 mm²/m) · c_c = 50 mm · waterstop en junta base–pantalla</text>
+  <text class="s" x="40" y="908">U_sub = 0 (subdrenaje verificado) · tercio medio B/3 sombreado · esquema sin escala</text>
+</svg>

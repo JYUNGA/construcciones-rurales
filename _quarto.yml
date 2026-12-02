@@ -29,10 +29,10 @@ website:
       - href: index.qmd
         text: Inicio
       # Añade aquí cada unidad cuando la crees:
-      # - section: "Unidades"
-      #   contents:
-      #     - href: unidades/01-introduccion.qmd
-      #       text: "01 · Introducción"
+      - section: "Unidades"
+        contents:
+          - href: unidades/01-diseno-reservorios.qmd
+            text: "01 · Reservorios"
 
 format:
   html:

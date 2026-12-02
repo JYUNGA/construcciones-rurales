@@ -24,12 +24,19 @@
     font-size: 1.3rem;
   }
 
-  /* Evita que las ecuaciones largas rompan el layout de 390 px */
+  /* Evita que las ecuaciones largas rompan el layout de 390 px.
+     El contenedor de MathJax no se encoge solo: quien desplaza es el
+     párrafo que envuelve la ecuación. */
   mjx-container[display="true"],
   .math.display {
+    max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    max-width: 100%;
+  }
+
+  p:has(.math.display) {
+    overflow-x: auto;
+    overflow-y: hidden;
   }
 
   /* Tablas desplazables en horizontal */
@@ -37,6 +44,16 @@
     display: block;
     overflow-x: auto;
     white-space: nowrap;
+  }
+
+  /* Esquemas técnicos: se deslizan en horizontal para no perder detalle */
+  .quarto-figure {
+    overflow-x: auto;
+  }
+
+  .quarto-figure .figure-img {
+    min-width: 560px;
+    max-width: none;
   }
 }
 
