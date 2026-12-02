@@ -5,7 +5,7 @@ author: "Construcciones Rurales"
 lang: es
 format:
   revealjs:
-    theme: [simple, tema-clase.scss]
+    theme: [simple, ../assets/css/tema-clase.scss]
     slide-number: true
     progress: true
     controls: true
