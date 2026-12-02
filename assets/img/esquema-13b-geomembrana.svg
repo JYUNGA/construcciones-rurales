@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="tituloB descB">
+  <title id="tituloB">Revestimiento con geomembrana HDPE: berma, canal de anclaje y cuneta perimetral</title>
+  <desc id="descB">Detalle constructivo de la corona de un reservorio revestido: talud, berma de 0.50 metros, canal de anclaje de 0.40 por 0.60 metros con membrana desarrollada de 1.60 metros y cuneta perimetral de 0.40 metros de profundidad.</desc>
+
+  <defs>
+    <pattern id="sueloB" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="18" stroke="#d8c5a3" stroke-width="3"/>
+    </pattern>
+    <pattern id="gravaB" width="26" height="26" patternUnits="userSpaceOnUse">
+      <rect width="26" height="26" fill="#efe6d8"/>
+      <circle cx="7" cy="8" r="3.6" fill="#c9b393"/>
+      <circle cx="18" cy="17" r="3" fill="#c9b393"/>
+      <circle cx="21" cy="5" r="2.4" fill="#d8c5a3"/>
+    </pattern>
+    <marker id="flechaB" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#344054"/>
+    </marker>
+    <marker id="flechaRoja" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#b42318"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+
+  <!-- terreno -->
+  <polygon points="620,380 215,650 215,900 1600,900 1600,380" fill="#f0e4cf"/>
+  <polygon points="620,380 215,650 215,900 1600,900 1600,380" fill="url(#sueloB)"/>
+
+  <!-- canal de anclaje -->
+  <rect x="770" y="380" width="120" height="180" fill="#ffffff"/>
+  <rect x="776" y="386" width="108" height="168" fill="url(#gravaB)" stroke="#8a6d3b" stroke-width="2"/>
+
+  <!-- cuneta perimetral -->
+  <polygon points="1010,380 1130,500 1280,500 1400,380" fill="#ffffff"/>
+  <polygon points="1040,410 1370,410 1280,500 1130,500" fill="#cfe7fa"/>
+  <polyline points="1010,380 1130,500 1280,500 1400,380" fill="none" stroke="#475467" stroke-width="5"/>
+
+  <!-- superficie del terreno -->
+  <line x1="890" y1="380" x2="1010" y2="380" stroke="#344054" stroke-width="6"/>
+  <line x1="1400" y1="380" x2="1600" y2="380" stroke="#344054" stroke-width="6"/>
+
+  <!-- geomembrana -->
+  <path d="M215,650 L620,380 L770,380 L770,560 L890,560 L890,374" fill="none" stroke="#b42318" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="890" cy="374" r="8" fill="#b42318"/>
+
+  <!-- título -->
+  <text x="60" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#101828">Revestimiento con geomembrana HDPE</text>
+  <text x="60" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="27" fill="#475569">Detalle de corona · berma, canal de anclaje y cuneta perimetral · cotas en metros</text>
+
+  <!-- etiqueta membrana -->
+  <text x="60" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="700" fill="#b42318">Geomembrana HDPE 1,0 mm</text>
+  <text x="60" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#7a1f16">fondo + taludes + berma</text>
+  <polyline points="330,262 400,262 470,470" fill="none" stroke="#b42318" stroke-width="3"/>
+  <circle cx="470" cy="470" r="6" fill="#b42318"/>
+
+  <!-- berma -->
+  <line x1="620" y1="380" x2="620" y2="318" stroke="#98a2b3" stroke-width="2"/>
+  <line x1="770" y1="380" x2="770" y2="318" stroke="#98a2b3" stroke-width="2"/>
+  <line x1="620" y1="332" x2="770" y2="332" stroke="#344054" stroke-width="2.5" marker-start="url(#flechaB)" marker-end="url(#flechaB)"/>
+  <text x="695" y="316" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#101828">Berma 0,50 m</text>
+
+  <!-- ancho del canal de anclaje -->
+  <line x1="770" y1="380" x2="770" y2="252" stroke="#98a2b3" stroke-width="2"/>
+  <line x1="890" y1="380" x2="890" y2="252" stroke="#98a2b3" stroke-width="2"/>
+  <line x1="770" y1="266" x2="890" y2="266" stroke="#344054" stroke-width="2.5" marker-start="url(#flechaB)" marker-end="url(#flechaB)"/>
+  <text x="830" y="242" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#101828">0,40 m</text>
+
+  <!-- profundidad del canal de anclaje -->
+  <line x1="890" y1="560" x2="948" y2="560" stroke="#98a2b3" stroke-width="2"/>
+  <line x1="890" y1="380" x2="948" y2="380" stroke="#98a2b3" stroke-width="2"/>
+  <line x1="934" y1="380" x2="934" y2="560" stroke="#344054" stroke-width="2.5" marker-start="url(#flechaB)" marker-end="url(#flechaB)"/>
+  <text x="952" y="476" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#101828" stroke="#f0e4cf" stroke-width="7" paint-order="stroke">0,60 m</text>
+
+  <!-- relleno -->
+  <polyline points="830,470 902,470 906,446" fill="none" stroke="#475467" stroke-width="2"/>
+  <circle cx="830" cy="470" r="5" fill="#475467"/>
+  <text x="914" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="600" fill="#344054" stroke="#f0e4cf" stroke-width="7" paint-order="stroke">Relleno compactado</text>
+
+  <!-- longitud desarrollada -->
+  <rect x="986" y="596" width="470" height="42" fill="#fef3f2"/>
+  <text x="1000" y="626" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#b42318">L_des = 2×0,60 + 0,40 = 1,60 m</text>
+  <polyline points="986,617 900,617 862,566" fill="none" stroke="#b42318" stroke-width="3"/>
+  <circle cx="862" cy="566" r="6" fill="#b42318"/>
+
+  <!-- cuneta: etiqueta -->
+  <text x="1010" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#1d4f7c">Cuneta perimetral de intercepción</text>
+  <polyline points="1180,192 1180,300 1205,378" fill="none" stroke="#1d4f7c" stroke-width="2.5"/>
+  <circle cx="1205" cy="378" r="6" fill="#1d4f7c"/>
+
+  <!-- escorrentía -->
+  <path d="M1000,300 Q 1090,300 1110,390" fill="none" stroke="#2f7cb8" stroke-width="4" marker-end="url(#flechaB)" stroke-dasharray="12 8"/>
+  <text x="996" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1d4f7c">escorrentía</text>
+
+  <!-- dimensiones de la cuneta -->
+  <line x1="1130" y1="500" x2="1130" y2="556" stroke="#98a2b3" stroke-width="2"/>
+  <line x1="1280" y1="500" x2="1280" y2="556" stroke="#98a2b3" stroke-width="2"/>
+  <line x1="1130" y1="542" x2="1280" y2="542" stroke="#344054" stroke-width="2.5" marker-start="url(#flechaB)" marker-end="url(#flechaB)"/>
+  <text x="1205" y="530" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#101828" stroke="#f0e4cf" stroke-width="7" paint-order="stroke">b = 0,50 m</text>
+
+  <line x1="1400" y1="380" x2="1440" y2="380" stroke="#98a2b3" stroke-width="2"/>
+  <line x1="1280" y1="500" x2="1440" y2="500" stroke="#98a2b3" stroke-width="2"/>
+  <line x1="1424" y1="380" x2="1424" y2="500" stroke="#344054" stroke-width="2.5" marker-start="url(#flechaB)" marker-end="url(#flechaB)"/>
+  <text x="1440" y="446" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#101828">H = 0,40 m</text>
+
+  <!-- tirante de la cuneta -->
+  <polyline points="1230,410 1230,560 1150,560" fill="none" stroke="#2f7cb8" stroke-width="2.5"/>
+  <text x="1040" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1d4f7c" stroke="#f0e4cf" stroke-width="6" paint-order="stroke">y = 0,30 m · talud 1:1 · S = 0,4 %</text>
+
+  <!-- talud interior -->
+  <text x="60" y="720" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" fill="#4a3418" stroke="#f0e4cf" stroke-width="7" paint-order="stroke">Talud interior 1,5H : 1V</text>
+  <polyline points="360,700 470,640 540,600" fill="none" stroke="#4a3418" stroke-width="2.5"/>
+  <circle cx="540" cy="600" r="6" fill="#4a3418"/>
+
+  <!-- franja resumen -->
+  <rect x="52" y="790" width="1496" height="80" rx="14" fill="#f8fafc" stroke="#d0d5dd" stroke-width="2"/>
+  <text x="80" y="840" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" fill="#101828">A_neta = 1205,21 m²   ·   A_compra = 1539,11 m² (factor 1,0827)   ·   5 rollos de 7 × 50 m</text>
+</svg>

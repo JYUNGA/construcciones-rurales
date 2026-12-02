@@ -28,11 +28,13 @@ $$
 H_{\text{tot}} = h_m + h_u + BL, \qquad H_w = h_m + h_u
 $$ {#eq-particion}
 
-- $h_m$: altura muerta (sedimentos, sin uso).
-- $h_u$: tirante útil.
-- $BL$: borde libre.
-- $H_w$: altura hasta el nivel de aguas máximas (NAME).
-- $H_{\text{tot}}$: profundidad total de excavación.
+| Símbolo | Significado físico y agronómico | Criterio de diseño |
+|:--|:--|:--|
+| $H_{\text{tot}}$ | Profundidad total de excavación, medida de la corona al fondo del vaso. Fija el movimiento de tierras y la altura del talud. | $H_{\text{tot}} = h_m + h_u + BL$; es la cota que se dibuja en los planos de excavación. |
+| $H_w$ | Altura del agua hasta el nivel de aguas máximas (NAME). Define el volumen almacenado y el área mojada del revestimiento. | $H_w = h_m + h_u$; con ella se cubicula el volumen útil. |
+| $h_m$ | Altura muerta: franja de fondo que retiene sedimentos y azolves. No se aprovecha para riego ni abrevadero. | 0.30 a 0.50 m en agua limpia; en agua turbia, el volumen de sedimentos de la vida útil. |
+| $h_u$ | Tirante útil: columna de agua que efectivamente se extrae para el cultivo o el ganado. | Sale del balance hídrico, la lámina de riego y la frecuencia de llenado. |
+| $BL$ | Borde libre: resguardo vertical entre el NAME y la corona. Absorbe oleaje, lluvia directa y errores de operación. | Mínimo 0.30 m sobre el pico del hidrograma; habitual 0.50 a 0.60 m en reservorios agrícolas. |
 
 ### 1.3 Criterios geotécnicos en terreno natural
 
@@ -105,7 +107,10 @@ L_t = L_b + 2zH, \qquad B_t = B_b + 2zH
 $$ {#eq-plantas}
 
 $$
-V = \frac{H}{6}\left(A_1 + 4A_m + A_2\right), \qquad A_m = (L_b+zH)(B_b+zH)
+\begin{aligned}
+V &= \frac{H}{6}\left(A_1 + 4A_m + A_2\right), \\
+A_m &= (L_b+zH)(B_b+zH)
+\end{aligned}
 $$ {#eq-prismoidal}
 
 $$
@@ -114,13 +119,38 @@ $$ {#eq-cubica}
 
 La @eq-prismoidal y la @eq-cubica son la misma fórmula escrita de dos maneras: use la primera para cubicar y la segunda para verificar.
 
-### 2.2 Revestimiento
+### 2.2 Revestimiento y anclaje perimetral
+
+El revestimiento cubre el fondo, los cuatro taludes y la berma de coronación:
 
 $$
-A_{\text{rev}} = L_bB_b + \left[(L_b+L_{\text{cor}}) + (B_b+B_{\text{cor}})\right] H_{\text{tot}}\sqrt{1+z^2}
+A_{\text{net}} = \underbrace{L_bB_b}_{\text{fondo}} + \underbrace{\frac{P_b+P_{\text{cor}}}{2}\,H_{\text{tot}}\sqrt{1+z^2}}_{\text{taludes}} + \underbrace{b_{\text{berma}}P_{\text{cor}}}_{\text{berma}}
 $$ {#eq-rev}
 
-$L_{\text{cor}}$ y $B_{\text{cor}}$ son las dimensiones en la corona (ecuación @eq-plantas con $H = H_{\text{tot}}$).
+- $L_bB_b$: área del fondo, entre las aristas de pie del talud.
+- $P_b$ y $P_{\text{cor}}$: perímetros del fondo y de la corona; su promedio es la longitud media del talud en planta.
+- $\sqrt{1+z^2}$: alarga la altura vertical hasta la longitud inclinada del talud; con $z=1.5$ vale 1.8028.
+- $b_{\text{berma}}$: ancho de la berma plana antes de la zanja de anclaje.
+
+El anclaje entierra un borde de membrana en una zanja perimetral. La longitud que se desarrolla dentro de la zanja es:
+
+$$
+L_{\text{des}} = 2h_z + b_z
+$$ {#eq-desarrollada}
+
+$h_z$ es la profundidad de la zanja y $b_z$ su ancho; el factor 2 recorre la membrana por las dos paredes verticales. El área enterrada sale de multiplicar esa longitud por el perímetro del eje de la zanja:
+
+$$
+A_{\text{anc}} = P_{\text{eje}}L_{\text{des}}
+$$ {#eq-anc}
+
+Finalmente, el área de compra incorpora el traslape entre paños y el desperdicio de corte:
+
+$$
+A_{\text{compra}} = \left(A_{\text{net}}+A_{\text{anc}}\right)\left(1+\frac{b_{\text{traslape}}}{b_{\text{rollo}}}\right)(1+f_d)
+$$ {#eq-compra}
+
+$b_{\text{rollo}}$ es el ancho del rollo (7.0 m habitual), $b_{\text{traslape}}$ el ancho de la unión soldada (0.10 a 0.15 m) y $f_d$ el desperdicio de corte (0.05 a 0.10).
 
 ### 2.3 Balance hídrico y movimiento de tierras
 
@@ -213,204 +243,308 @@ $$
 \frac{h_c}{H_w} = 1 - \frac{\cosh a - 1}{a\sinh a}, \qquad a = 3.16\,\frac{H_w}{L}
 $$ {#eq-hc}
 
-## 3. Esquema de referencia
+### 2.7 Cuneta perimetral de intercepción
 
-![Corte transversal dual. **A**: reservorio en terreno natural con volumen muerto, NAME, borde libre y flujos de infiltración y evaporación. **B**: muro en voladizo con empuje hidrostático, pesos, excentricidad y distribución de presiones de contacto. En el celular, desliza el esquema en horizontal para verlo completo.](../assets/img/reservorios-esquema.svg){#fig-esquema fig-alt="Esquema de dos paneles: arriba un reservorio excavado con taludes, y abajo un muro en voladizo con el empuje del agua, los pesos estabilizantes y el diagrama de presiones de contacto."}
+La cuneta rodea la corona y desvía la escorrentía del terreno vecino. Se dimensiona con Manning:
+
+$$
+Q = \frac{1}{n}AR^{2/3}S^{1/2}
+$$ {#eq-manning}
+
+$$
+A = y\left(b+zy\right), \qquad P = b+2y\sqrt{1+z^2}, \qquad R = \frac{A}{P}
+$$ {#eq-cuneta-geom}
+
+- $Q$: capacidad de la cuneta, en m³/s.
+- $n$: rugosidad de Manning (0.025 en cuneta revestida, 0.030 en suelo compactado).
+- $A$: área mojada de la sección trapezoidal; $P$: perímetro mojado; $R = A/P$: radio hidráulico.
+- $S$: pendiente longitudinal, en m/m.
+- $b$, $y$, $z$: ancho de solera, tirante de agua y talud lateral ($z$ horizontal por 1 vertical).
+
+El caudal de diseño se estima con el método racional:
+
+$$
+Q_d = \frac{C\,i\,A_{\text{ap}}}{360}
+$$ {#eq-racional}
+
+con $C$ el coeficiente de escorrentía (0.50 a 0.60 en suelo agrícola), $i$ la intensidad en mm/h y $A_{\text{ap}}$ el área de aporte en ha.
+
+Criterios: $Q_{\text{cap}} \ge 1.5Q_d$; altura total $H = y + 0.10$ a $0.15$ m de resguardo; ancho superior $B_s = b + 2zH$.
+
+## 3. Esquemas de referencia
+
+Cada esquema ocupa una lámina completa y se usa también en la presentación. En el celular, la imagen se reduce en horizontal; amplíela si necesita ver una cota.
+
+### 3.1 Corte en terreno natural
+
+![Reservorio excavado en terreno natural con talud 1,5H:1V. Cotas de profundidad total, fondo muerto, tirante útil y borde libre; volumen útil; NAME; capa de arcilla compactada; y corona de cierre.](../assets/img/esquema-13a-tierra.svg){#fig-esquema-a fig-alt="Corte transversal de un reservorio excavado: partición vertical H_tot = h_m + h_u + BL, nivel de aguas máximas NAME, talud 1.5H:1V, capa de arcilla compactada, corona de cierre y cotas horizontales."}
+
+### 3.2 Corona con geomembrana y cuneta
+
+![Detalle de corona de un reservorio revestido con geomembrana: talud, berma de 0,50 m, canal de anclaje de 0,40 por 0,60 m con longitud desarrollada, y cuneta perimetral de intercepción.](../assets/img/esquema-13b-geomembrana.svg){#fig-esquema-b fig-alt="Detalle constructivo de la corona: geomembrana HDPE sobre fondo y taludes, berma, canal de anclaje enterrado con membrana desarrollada, cuneta perimetral con sección trapecial y relleno compactado."}
+
+### 3.3 Muro en voladizo
+
+![Muro de contención en voladizo: pantalla y zapata, agua retenida sobre el talón, triángulo de empuje hidrostático, pesos estabilizantes, brazo de palanca y diagrama de presiones de contacto.](../assets/img/esquema-13c-muro.svg){#fig-esquema-c fig-alt="Corte de muro en voladizo: empuje hidrostático triangular, pesos W1, W2 y Ww, brazo y_h, presiones q_max y q_min, puntera, talón, ancho B y espesores."}
 
 ## 4. Ejercicios de clase
 
-### Ejercicio 1 — Cubicación y revestimiento
+Los tres casos siguen la misma secuencia: geometría, revestimiento y estructura.
 
-Un reservorio excavado tiene fondo de 20.0 m × 12.0 m, talud 1.5H:1V, altura muerta 0.40 m, tirante útil 2.60 m y borde libre 0.50 m.
+### Ejercicio 1 — Cubicación: pared vertical contra talud
 
-Calcule:
+Se necesitan 1 200 m³ útiles en un vaso de planta cuadrada, con las mismas alturas en las dos variantes.
 
-1. El volumen muerto y el volumen útil.
-2. El volumen total de excavación hasta la corona, con fórmula prismoidal y con tronco de pirámide.
-3. El área neta de revestimiento.
+| Dato | Símbolo | Valor |
+|:--|:--|--:|
+| Volumen útil | $V_u$ | 1 200 m³ |
+| Altura muerta | $h_m$ | 0.40 m |
+| Tirante útil | $h_u$ | 3.00 m |
+| Borde libre | $BL$ | 0.50 m |
+| Talud | $z$ | 0 (vertical) y 1.5H:1V |
+
+Para cada variante calcule el lado de fondo, la huella en corona, el volumen de excavación y el área neta de revestimiento. Cierre con la variación porcentual entre ambas.
 
 ::: {.callout-tip collapse="true" title="Pista y ecuaciones aplicables"}
-- Primero fije las tres alturas: $H_w$ y $H_{\text{tot}}$ salen de la @eq-particion.
-- La cubicación se resuelve con la @eq-cubica; la verificación, con la @eq-prismoidal.
-- El revestimiento cubre fondo más taludes, y los taludes se miden sobre la longitud inclinada: por eso aparece $\sqrt{1+z^2}$ en la @eq-rev.
-- No promedie áreas extremas: sobrestima el volumen en plantas alargadas.
+- El volumen útil es el comprendido entre el fondo muerto y el NAME: $V_u = V(H_w) - V(h_m)$. No es el volumen hasta la corona.
+- Con base cuadrada, la @eq-cubica se reduce a $V = L_b^2H + 2zL_bH^2 + \tfrac{4}{3}z^2H^3$.
+- Al despejar $L_b$ aparece una cuadrática: tome la raíz positiva.
+- El revestimiento se mide sobre la longitud inclinada del talud (@eq-rev), usando el perímetro medio entre fondo y corona.
 :::
 
 ::: {.callout-note collapse="true" title="Resolución paso a paso"}
-**Alturas de trabajo**
+**Alturas comunes** (ecuación @eq-particion)
 
 $$
-H_w = 0.40 + 2.60 = 3.00\ \text{m}, \qquad H_{\text{tot}} = 3.00 + 0.50 = 3.50\ \text{m}
+H_w = 0.40 + 3.00 = 3.40\ \text{m}, \qquad H_{\text{tot}} = 3.40 + 0.50 = 3.90\ \text{m}
 $$
 
-**Volumen muerto** (ecuación @eq-cubica con $H = 0.40$ m)
+**Variante 1: paredes verticales ($z = 0$)**
 
 $$
-V_m = 20(12)(0.40) + 1.5(32)(0.40)^2 + \tfrac{4}{3}(1.5)^2(0.40)^3 = 96.00 + 7.68 + 0.192 = 103.87\ \text{m}^3
-$$
-
-**Volumen hasta NAME** ($H = 3.00$ m)
-
-$$
-V_{w} = 720.00 + 432.00 + 81.00 = 1233.00\ \text{m}^3
-\qquad V_u = 1233.00 - 103.87 = 1129.13\ \text{m}^3
-$$
-
-**Excavación total** ($H_{\text{tot}} = 3.50$ m)
-
-$$
-L_t = 20.0 + 2(1.5)(3.50) = 30.50\ \text{m}, \qquad B_t = 12.0 + 10.50 = 22.50\ \text{m}
+V_u = L_b^2\left(H_w - h_m\right) = L_b^2(3.00) = 1200 \;\Rightarrow\; L_b = 20.00\ \text{m}
 $$
 
 $$
-A_1 = 240.00\ \text{m}^2, \quad A_2 = 686.25\ \text{m}^2, \quad A_m = (25.25)(17.25) = 435.56\ \text{m}^2
+\text{Huella} = 20.00^2 = 400.0\ \text{m}^2, \qquad V_{\text{exc}} = 400.0(3.90) = 1560.00\ \text{m}^3
 $$
 
 $$
-V_{\text{exc}} = \frac{3.50}{6}\left(240.00 + 4(435.56) + 686.25\right) = 1556.63\ \text{m}^3
+A_{\text{net}} = 400.0 + 4(20.00)(3.90) = 712.0\ \text{m}^2
 $$
 
-**Verificación con tronco de pirámide**
-
-$$
-V_{\text{tronco}} = \frac{3.50}{3}\left(240.00 + 686.25 + \sqrt{240.00 \cdot 686.25}\right) = 1554.10\ \text{m}^3
-$$
-
-La diferencia es $-2.53$ m³ ($-0.16$ %): ambas bases no son semejantes, por eso el tronco queda corto.
-
-**Área de revestimiento**
+**Variante 2: talud 1.5H:1V**
 
 $$
 \begin{aligned}
-A_{\text{rev}} &= 240.00 + \left[(20.0+30.5) + (12.0+22.5)\right](3.50)(1.8028) \\
-&= 240.00 + 536.33 = 776.33\ \text{m}^2
+V_u &= 3.00L_b^2 + 2(1.5)L_b\left(3.40^2-0.40^2\right) + \tfrac{4}{3}(1.5)^2\left(3.40^3-0.40^3\right) \\
+&= 3.00L_b^2 + 34.20L_b + 117.72 = 1200
 \end{aligned}
 $$
 
-| Concepto | Valor |
-|:--|--:|
-| $V_m$ | 103.87 m³ |
-| $V_{w}$ hasta NAME | 1233.00 m³ |
-| $V_u$ | 1129.13 m³ |
-| $V_{\text{exc}}$ prismoidal | 1556.63 m³ |
-| $V_{\text{tronco}}$ | 1554.10 m³ |
-| Diferencia relativa | $-0.16$ % |
-| $A_{\text{rev}}$ neta | 776.33 m² |
+$$
+3.00L_b^2 + 34.20L_b - 1082.28 = 0 \;\Rightarrow\; L_b = 14.13\ \text{m}
+$$
 
-El área neta es la que se compra en geomembrana; agregue 10 a 15 % por traslapes y anclajes.
+$$
+L_{\text{cor}} = 14.13 + 2(1.5)(3.90) = 25.83\ \text{m}, \qquad \text{Huella} = 25.83^2 = 667.2\ \text{m}^2
+$$
+
+$$
+V_{\text{exc}} = 778.72 + 644.77 + 177.96 = 1601.45\ \text{m}^3
+$$
+
+$$
+A_{\text{net}} = 199.7 + 79.92(3.90)(1.8028) = 199.7 + 561.9 = 761.6\ \text{m}^2
+$$
+
+**Comparación**
+
+| Indicador | $z = 0$ | $z = 1.5$ | Variación |
+|:--|--:|--:|--:|
+| Lado de fondo (m) | 20.00 | 14.13 | $-29.35$ % |
+| Huella en corona (m²) | 400.0 | 667.2 | $+66.80$ % |
+| Excavación (m³) | 1560.00 | 1601.45 | $+2.66$ % |
+| Revestimiento neto (m²) | 712.0 | 761.6 | $+6.96$ % |
+
+El talud casi no cambia el movimiento de tierras (+2.66 %), porque el área extra de la corona compensa el menor fondo. Lo que crece es la superficie ocupada: +66.8 %. La pared vertical solo es válida con muro estructural; el talud, en cambio, se apoya en el propio terreno.
 :::
 
-### Ejercicio 2 — Balance hídrico, Darcy y movimiento de tierras
+### Ejercicio 2 — Geomembrana HDPE y cuneta perimetral
 
-Se riega 12.0 ha con lámina neta de 5.5 mm/día, eficiencia de aplicación 85 %, durante 5 días.
+Reservorio de $24.0 \times 16.0$ m de fondo, talud 2H:1V, con las mismas alturas de partición del caso anterior.
 
-- Evaporación de bandeja 6.2 mm/día con $K_p = 0.75$ y área de espejo 1650 m².
-- Suelo con $k = 2.5\times10^{-6}$ cm/s, $e_{\text{arc}} = 0.40$ m, $h_{\text{med}} = 2.20$ m y área media de infiltración 1820 m².
-- Movimiento de tierras: relleno compactado requerido 2150 m³, banco disponible 2600 m³, $F_c = 0.88$, abundamiento 25 %.
+| Dato | Símbolo | Valor |
+|:--|:--|--:|
+| Fondo | $L_b \times B_b$ | 24.0 × 16.0 m |
+| Altura muerta | $h_m$ | 0.30 m |
+| Tirante útil | $h_u$ | 2.40 m |
+| Borde libre | $BL$ | 0.50 m |
+| Talud | $z$ | 2.0 |
+| Berma de coronación | $b_{\text{berma}}$ | 0.50 m |
+| Zanja de anclaje | $b_z \times h_z$ | 0.40 × 0.60 m |
+| Rollo de geomembrana | — | 7.0 × 50 m |
+| Traslape entre paños | $b_{\text{traslape}}$ | 0.15 m |
+| Desperdicio de corte | $f_d$ | 6 % |
+| Cuneta: $C$, $i$, $A_{\text{ap}}$ | — | 0.55, 90 mm/h, 0.80 ha |
+| Cuneta: $b$, $z$, $n$, $S$ | — | 0.50 m, 1:1, 0.025, 0.4 % |
 
-Calcule el volumen útil bruto, las pérdidas y el balance corte-relleno.
+Calcule el área neta de membrana, la longitud desarrollada en la zanja de anclaje, el área de compra con traslape y desperdicio, el número de rollos y el dimensionamiento de la cuneta.
 
 ::: {.callout-tip collapse="true" title="Pista y ecuaciones aplicables"}
-- Convierta la lámina neta a bruta dividiendo por la eficiencia: ese es el consumo diario del cultivo.
-- El área regada va en m² y la lámina en m/día para obtener m³/día.
-- En Darcy, el gradiente incluye el espesor de la capa de arcilla en el numerador: no use solo $h_{\text{med}}/e_{\text{arc}}$ (error típico de un orden de magnitud).
-- El banco requerido se obtiene del relleno compactado dividido por $F_c$, no al revés.
+- Separe primero la membrana que queda vista ($A_{\text{net}}$) de la que se entierra ($A_{\text{anc}}$): son áreas distintas y se suman antes de aplicar los factores.
+- El largo del talud es la altura inclinada: $H_{\text{tot}}\sqrt{1+z^2}$.
+- En la zanja, la membrana recorre dos paredes y el fondo: por eso $L_{\text{des}} = 2h_z + b_z$.
+- El perímetro del eje de la zanja es mayor que el de la corona: agregue el ancho de la berma en los dos extremos de cada lado.
+- En la cuneta, verifique primero la capacidad y después agregue el resguardo para obtener la altura total.
 :::
 
 ::: {.callout-note collapse="true" title="Resolución paso a paso"}
-**Demanda de riego** (ecuación @eq-balance)
+**Geometría del vaso**
 
 $$
-\frac{L_n}{E_a} = \frac{5.5}{0.85} = 6.4706\ \text{mm/día}
-$$
-
-$$
-Q_{\text{día}} = 6.4706\times10^{-3}\frac{\text{m}}{\text{día}} \times 120\,000\ \text{m}^2 = 776.47\ \text{m}^3/\text{día}
+H_w = 0.30 + 2.40 = 2.70\ \text{m}, \qquad H_{\text{tot}} = 2.70 + 0.50 = 3.20\ \text{m}
 $$
 
 $$
-Q_{\text{riego}} = \frac{776.47}{86.4} = 8.987\ \text{L/s}, \qquad V_{\text{riego}} = 776.47(5) = 3882.35\ \text{m}^3
-$$
-
-**Evaporación**
-
-$$
-E = 6.2(0.75) = 4.65\ \text{mm/día} \;\Rightarrow\; V_{\text{evap}} = 4.65\times10^{-3}(1650)(5) = 38.36\ \text{m}^3
-$$
-
-**Infiltración** (Darcy)
-
-$$
-i = \frac{h_{\text{med}} + e_{\text{arc}}}{e_{\text{arc}}} = \frac{2.20+0.40}{0.40} = 6.50
+L_{\text{cor}} = 24.0 + 2(2.0)(3.20) = 36.80\ \text{m}, \qquad B_{\text{cor}} = 16.0 + 12.80 = 28.80\ \text{m}
 $$
 
 $$
-Q_{\text{inf}} = \left(2.5\times10^{-8}\ \text{m/s}\right)(6.50)(1820) = 2.958\times10^{-4}\ \text{m}^3/\text{s} = 0.296\ \text{L/s}
+L_{\text{talud}} = 3.20\sqrt{1+2.0^2} = 3.20(2.2361) = 7.1554\ \text{m}
+$$
+
+**Área neta de membrana** (ecuación @eq-rev)
+
+$$
+A_{\text{fondo}} = 24.0(16.0) = 384.00\ \text{m}^2
 $$
 
 $$
-V_{\text{inf}} = 2.958\times10^{-4}(86\,400)(5) = 127.76\ \text{m}^3
-$$
-
-**Volumen útil y pérdidas**
-
-$$
-V_{u,\text{bruto}} = 3882.35 + 38.36 + 127.76 = 4048.48\ \text{m}^3
+P_b = 2(24.0+16.0) = 80.00\ \text{m}, \qquad P_{\text{cor}} = 2(36.80+28.80) = 131.20\ \text{m}
 $$
 
 $$
-\text{Pérdidas} = 166.13\ \text{m}^3 = 4.28\ \%\ \text{del volumen de riego}
-$$
-
-**Balance corte-relleno**
-
-$$
-V_{B,\text{req}} = \frac{V_C}{F_c} = \frac{2150}{0.88} = 2443.18\ \text{m}^3
+A_{\text{taludes}} = \frac{80.00+131.20}{2}(7.1554) = 105.60(7.1554) = 755.61\ \text{m}^2
 $$
 
 $$
-\text{Excedente} = 2600 - 2443.18 = 156.82\ \text{m}^3
+A_{\text{berma}} = 0.50(131.20) = 65.60\ \text{m}^2
 $$
 
 $$
-V_{\text{suelto}} = 156.82(1+0.25) = 196.02\ \text{m}^3 \;\Rightarrow\; \frac{196.02}{10} = 19.6 \to 20\ \text{viajes}
+A_{\text{net}} = 384.00 + 755.61 + 65.60 = 1205.21\ \text{m}^2
+$$
+
+**Anclaje perimetral** (ecuaciones @eq-desarrollada y @eq-anc)
+
+$$
+L_{\text{des}} = 2(0.60) + 0.40 = 1.60\ \text{m}
+$$
+
+$$
+P_{\text{eje}} = 131.20 + 8(0.50) = 135.20\ \text{m}
+$$
+
+$$
+A_{\text{anc}} = 135.20(1.60) = 216.32\ \text{m}^2
+$$
+
+**Área de compra** (ecuación @eq-compra)
+
+$$
+A_{\text{colocada}} = 1205.21 + 216.32 = 1421.53\ \text{m}^2
+$$
+
+$$
+f_{\text{traslape}} = \frac{0.15}{7.0} = 0.0214, \qquad \text{factor} = (1.0214)(1.06) = 1.0827
+$$
+
+$$
+A_{\text{compra}} = 1421.53(1.0827) = 1539.11\ \text{m}^2
+$$
+
+$$
+\text{Rollos} = \frac{1539.11}{7.0(50)} = \frac{1539.11}{350} = 4.40 \;\Rightarrow\; 5\ \text{rollos}
+$$
+
+$$
+A_{\text{disponible}} = 5(350) = 1750\ \text{m}^2, \qquad \text{reserva} = 1750 - 1539.11 = 210.89\ \text{m}^2
+$$
+
+**Cuneta: caudal de diseño** (ecuación @eq-racional)
+
+$$
+Q_d = \frac{0.55(90)(0.80)}{360} = 0.110\ \text{m}^3/\text{s} = 110\ \text{L/s}
+$$
+
+**Cuneta: capacidad con Manning** (ecuaciones @eq-manning y @eq-cuneta-geom)
+
+$$
+A = 0.30\left(0.50+0.30\right) = 0.2400\ \text{m}^2
+$$
+
+$$
+P = 0.50 + 2(0.30)\left(\sqrt{1+1^2}\right) = 1.3485\ \text{m}, \qquad R = \frac{0.2400}{1.3485} = 0.1780\ \text{m}
+$$
+
+$$
+V = \frac{1}{0.025}(0.1780)^{2/3}(0.004)^{1/2} = 0.8004\ \text{m/s}
+$$
+
+$$
+Q_{\text{cap}} = 0.2400(0.8004) = 0.1921\ \text{m}^3/\text{s}, \qquad \frac{Q_{\text{cap}}}{Q_d} = \frac{0.1921}{0.110} = 1.75
+$$
+
+**Cuneta: dimensiones finales**
+
+$$
+H = 0.30 + 0.10 = 0.40\ \text{m}, \qquad B_s = 0.50 + 2(1)(0.40) = 1.30\ \text{m}
 $$
 
 | Concepto | Valor |
 |:--|--:|
-| $Q_{\text{día}}$ | 776.47 m³/día |
-| $Q_{\text{riego}}$ | 8.987 L/s |
-| $V_{\text{riego}}$ | 3882.35 m³ |
-| $V_{\text{evap}}$ | 38.36 m³ |
-| $Q_{\text{inf}}$ | 0.296 L/s |
-| $V_{\text{inf}}$ | 127.76 m³ |
-| $V_{u,\text{bruto}}$ | 4048.48 m³ |
-| Pérdidas combinadas | 166.13 m³ (4.28 %) |
-| $V_{B,\text{req}}$ | 2443.18 m³ |
-| Excedente en banco | 156.82 m³ |
-| Suelto a desalojar | 196.02 m³ |
-| Volquetas de 10 m³ | 20 viajes |
+| Área neta de membrana | 1205.21 m² |
+| Longitud desarrollada en anclaje | 1.60 m |
+| Área enterrada | 216.32 m² |
+| Área colocada | 1421.53 m² |
+| Factor traslape + desperdicio | 1.0827 |
+| Área de compra | 1539.11 m² |
+| Rollos de 7 × 50 m | 5 (1750 m²) |
+| Reserva de membrana | 210.89 m² |
+| Caudal de diseño de la cuneta | 0.110 m³/s |
+| Capacidad de la cuneta | 0.1921 m³/s |
+| Margen de seguridad | 1.75 |
+| Sección final | 0.50 m solera, 0.40 m alto, 1.30 m ancho superior |
 
-El excedente es pequeño: conviene ajustar el préstamo antes de movilizar transporte.
+El margen 1.75 deja la cuneta holgada para una intensidad mayor a la de diseño. La reserva de 210.89 m² cubre los cortes de esquina, que son los que más desperdician membrana.
 :::
 
-### Ejercicio 3 — Estabilidad externa y ACI 350 de un muro en voladizo
+### Ejercicio 3 — Estabilidad externa de un muro en voladizo
 
-Muro en voladizo de un reservorio, por metro lineal:
+Muro de un reservorio, analizado por metro lineal de pantalla.
 
-- $H_m = 3.00$ m, $t_w = 0.30$ m, $H_w = 2.70$ m, $BL = 0.30$ m.
-- $t_z = 0.40$ m, puntera $b_p = 0.60$ m, talón $b_t = 2.60$ m.
-- $\mu = 0.55$, $q_{\text{adm}} = 180$ kPa, $\gamma_c = 24$ kN/m³, $\gamma_w = 9.81$ kN/m³.
-- $f'_c = 28$ MPa, $f_y = 420$ MPa, $c_c = 50$ mm, armado Ø12 @ 125 mm.
+| Dato | Símbolo | Valor |
+|:--|:--|--:|
+| Altura de pantalla | $H_m$ | 3.00 m |
+| Espesor de pantalla | $t_w$ | 0.30 m |
+| Altura de agua | $H_w$ | 2.70 m |
+| Borde libre | $BL$ | 0.30 m |
+| Espesor de zapata | $t_z$ | 0.40 m |
+| Puntera | $b_p$ | 0.60 m |
+| Talón | $b_t$ | 2.60 m |
+| Fricción suelo–hormigón | $\mu$ | 0.55 |
+| Presión admisible | $q_{\text{adm}}$ | 180 kPa |
+| Pesos específicos | $\gamma_c$, $\gamma_w$ | 24 y 9.81 kN/m³ |
 
-Verifique vuelco, deslizamiento, presiones de contacto y el armado por ACI 350.
+Verifique el vuelco, el deslizamiento, la excentricidad y las presiones de contacto.
 
 ::: {.callout-tip collapse="true" title="Pista y ecuaciones aplicables"}
 - El muro contiene agua: el peso del agua sobre el talón es estabilizante y no debe omitirse.
-- El empuje hidrostático se aplica en la @eq-empuje y su brazo se mide desde el plano de apoyo: $y_h = t_z + H_w/3$.
+- El empuje hidrostático sale de la @eq-empuje y su brazo se mide desde el plano de apoyo: $y_h = t_z + H_w/3$.
 - Con la puntera hacia $+x$, los momentos se toman respecto a la arista inferior externa de la puntera.
 - La excentricidad sale de la @eq-excentricidad; si supera $B/6$, la presión mínima se vuelve negativa y el cálculo deja de ser válido.
-- En ACI 350 el momento de servicio se amplifica por $S_d$; use $d = t_w - c_c - d_b/2$.
+- Compare cada resultado con su criterio de la sección 1.5, no solo entre sí.
 :::
 
 ::: {.callout-note collapse="true" title="Resolución paso a paso"}
@@ -432,13 +566,15 @@ $$
 \sum V_{\text{net}} = 21.60 + 33.60 + 68.87 = 124.07\ \text{kN/m}
 $$
 
-**Momentos estabilizantes respecto a la puntera**
+$W_1$ es la pantalla, $W_2$ la zapata y $W_w$ el agua sobre el talón; $x_1$, $x_2$ y $x_w$ son sus distancias a la arista de la puntera.
+
+**Momentos estabilizantes**
 
 $$
 \sum M_{\text{est}} = 21.60(0.75) + 33.60(1.75) + 68.87(2.20) = 16.20 + 58.80 + 151.51 = 226.51\ \text{kN·m/m}
 $$
 
-**Empuje y vuelco**
+**Empuje y vuelco** (ecuación @eq-empuje)
 
 $$
 F_h = \tfrac{1}{2}(9.81)(2.70)^2 = 35.76\ \text{kN/m}, \qquad y_h = 0.40 + \frac{2.70}{3} = 1.30\ \text{m}
@@ -448,7 +584,7 @@ $$
 M_{\text{volc}} = 35.76(1.30) = 46.49\ \text{kN·m/m}
 $$
 
-**Factores de seguridad**
+**Factores de seguridad** (ecuaciones @eq-fsv y @eq-fsd)
 
 $$
 FS_v = \frac{226.51}{46.49} = 4.87 \ge 2.0 \quad \checkmark
@@ -458,7 +594,7 @@ $$
 FS_d = \frac{0.55(124.07)}{35.76} = 1.91 \ge 1.5 \quad \checkmark
 $$
 
-**Excentricidad y presiones**
+**Excentricidad y presiones** (ecuaciones @eq-excentricidad y @eq-presion)
 
 $$
 x_R = \frac{226.51 - 46.49}{124.07} = 1.451\ \text{m}, \qquad e = 1.75 - 1.451 = 0.299\ \text{m}
@@ -476,51 +612,6 @@ $$
 q_{\min} = 35.45\left(1 - 0.513\right) = 17.28\ \text{kPa} \ge 0 \quad \checkmark
 $$
 
-**ACI 350: factor de durabilidad**
-
-$$
-M_{\text{serv}} = \frac{(9.81)(2.70)^3}{6} = 32.18\ \text{kN·m/m}
-$$
-
-$$
-f_{s,\max} = \frac{45\,533}{1.35\sqrt{125^2 + 4(50+6)^2}} = 201.0\ \text{MPa}
-$$
-
-$$
-S_d = \frac{0.90(420)}{1.4(201.0)} = 1.344 \ge 1.0 \quad \checkmark
-$$
-
-**Solicitaciones mayoradas**
-
-$$
-M_{u,d} = 1.344(1.4)(32.18) = 60.53\ \text{kN·m/m}
-\qquad V_{u,d} = 1.344(1.4)(35.76) = 67.26\ \text{kN/m}
-$$
-
-**Cortante del hormigón** ($d = 300 - 50 - 6 = 244$ mm)
-
-$$
-\phi V_c = 0.75(0.17)\sqrt{28}(1000)(244)/1000 = 164.62\ \text{kN/m} \ge 67.26 \quad \checkmark
-$$
-
-**Acero por flexión**
-
-$$
-R_n = \frac{60.53\times10^{6}}{0.90(1000)(244)^2} = 1.130\ \text{MPa}
-$$
-
-$$
-\rho = \frac{0.85(28)}{420}\left(1 - \sqrt{1 - \frac{2(1.130)}{0.85(28)}}\right) = 0.002757
-$$
-
-$$
-A_{s,\text{req}} = 0.002757(1000)(244) = 672.7\ \text{mm}^2/\text{m}
-$$
-
-$$
-A_{s,\min} = 0.003(1000)(300) = 900\ \text{mm}^2/\text{m}, \qquad A_{s,\text{prov}} = 113.1\frac{1000}{125} = 904.8\ \text{mm}^2/\text{m}
-$$
-
 | Verificación | Resultado | Criterio | Estado |
 |:--|--:|--:|:--:|
 | $FS_v$ | 4.87 | $\ge 2.0$ | CUMPLE |
@@ -529,97 +620,7 @@ $$
 | $q_{\max}$ | 53.62 kPa | $\le 180$ kPa | CUMPLE |
 | $q_{\min}$ | 17.28 kPa | $\ge 0$ | CUMPLE |
 
-| Concepto ACI 350 | Valor |
-|:--|--:|
-| $M_{\text{serv}}$ | 32.18 kN·m/m |
-| $f_{s,\max}$ | 201.0 MPa |
-| $S_d$ | 1.344 |
-| $M_{u,d}$ | 60.53 kN·m/m |
-| $V_{u,d}$ | 67.26 kN/m |
-| $\phi V_c$ | 164.62 kN/m |
-| $A_{s,\text{req}}$ | 672.7 mm²/m |
-| $A_{s,\min}$ | 900 mm²/m |
-| $A_{s,\text{prov}}$ (Ø12 @ 125) | 904.8 mm²/m |
-
-Rige la cuantía mínima (900 mm²/m). El armado propuesto la supera por poco, así que no conviene separar más las barras: Ø12 @ 125 mm es el límite práctico.
-:::
-
-### Ejercicio 4 — Análisis paramétrico y transición sísmica
-
-**Parte A.** Reservorio excavado de $V_u = 1000$ m³, talud $z = 2.0$, $BL = 0.40$ m y evaporación real 5.0 mm/día.
-
-Para cada profundidad de agua, obtenga la planta y evalúe la pérdida mensual:
-
-$$
-L_b = -zH_w + \sqrt{\frac{V_u}{H_w} - \frac{1}{3}z^2H_w^2}
-$$ {#eq-despeje}
-
-**Parte B.** Muro con $B = 3.50$ m, $L = 16.0$ m y $S_d = 1.344$. Estudie el efecto de la altura de agua sobre la estabilidad y los parámetros sísmicos.
-
-::: {.callout-tip collapse="true" title="Pista y ecuaciones aplicables"}
-- En la parte A, la planta cuadrada se obtiene despejando $L_b$ de la @eq-cubica con $L = B$; el área de espejo es $L_w^2$ y la huella en corona crece con $2z\,BL$.
-- Compare las pérdidas como fracción del volumen útil, no en m³ absolutos.
-- En la parte B, todo el peso estabilizante y el empuje crecen con $H_w$, pero no al mismo ritmo: busque la altura donde cada criterio se iguala a su límite.
-- Para los parámetros sísmicos use la @eq-wi y la @eq-wc; $L/H_w$ grande implica masa convectiva dominante.
-:::
-
-::: {.callout-note collapse="true" title="Resolución paso a paso"}
-**Parte A: despeje de la planta**
-
-Para $H_w = 2.00$ m:
-
-$$
-L_b = -2(2.00) + \sqrt{\frac{1000}{2.00} - \frac{1}{3}(2.0)^2(2.00)^2} = -4.00 + 22.241 = 18.24\ \text{m}
-$$
-
-$$
-L_w = 18.24 + 2(2.0)(2.00) = 26.24\ \text{m}, \qquad L_{\text{cor}} = 26.24 + 2(2.0)(0.40) = 27.84\ \text{m}
-$$
-
-$$
-A_{\text{esp}} = 26.24^2 = 688.6\ \text{m}^2, \qquad V_{\text{evap,30d}} = 5\times10^{-3}(688.6)(30) = 103.3\ \text{m}^3
-$$
-
-| $H_w$ (m) | $L_b$ (m) | $L_w$ (m) | $L_{\text{cor}}$ (m) | $A_{\text{esp}}$ (m²) | $A_{\text{huella}}$ (m²) | $V_{\text{evap,30d}}$ (m³) | Pérdida mensual |
-|--:|--:|--:|--:|--:|--:|--:|--:|
-| 2.00 | 18.24 | 26.24 | 27.84 | 688.6 | 775.1 | 103.3 | 10.33 % |
-| 2.50 | 14.79 | 24.79 | 26.39 | 614.6 | 696.5 | 92.2 | 9.22 % |
-| 3.00 | 11.93 | 23.93 | 25.53 | 572.4 | 651.6 | 85.9 | 8.59 % |
-| 3.50 | 9.41 | 23.41 | 25.01 | 548.2 | 625.6 | 82.2 | 8.22 % |
-
-Profundizar de 2.00 a 3.50 m reduce la huella 19.3 % y la evaporación mensual 20.4 %; sobre 3.00 m la ganancia es marginal.
-
-**Parte B: estabilidad en función de la altura**
-
-Con el mismo modelo del ejercicio 3 ($\gamma_c = 24$, $\gamma_w = 9.81$, agua sobre el talón, subdrenaje verificado):
-
-| $H_w$ (m) | $F_h$ (kN/m) | $M_{u,d}$ (kN·m/m) | $FS_v$ | $FS_d$ | $e$ (m) | $q_{\max}$ (kPa) | $q_{\min}$ (kPa) | Estado |
-|--:|--:|--:|--:|--:|--:|--:|--:|:--|
-| 2.00 | 19.62 | 24.61 | 8.95 | 2.98 | 0.184 | 39.93 | 20.76 | CUMPLE |
-| 2.50 | 30.66 | 48.07 | 5.69 | 2.13 | 0.258 | 49.03 | 18.95 | CUMPLE |
-| 3.00 | 44.15 | 83.06 | 3.94 | 1.64 | 0.372 | 61.62 | 13.65 | CUMPLE |
-| 3.50 | 60.09 | 131.90 | 2.88 | 1.32 | 0.523 | 78.29 | 4.27 | FALLA $FS_d$ |
-
-**Alturas críticas**
-
-| Modo de fallo | $H_{w,\text{crit}}$ |
-|:--|--:|
-| Deslizamiento ($FS_d = 1.50$) | 3.20 m |
-| Salida del tercio medio ($e = B/6$) | 3.67 m |
-| Vuelco ($FS_v = 2.00$) | 4.19 m |
-
-El deslizamiento gobierna. Superar $H_w = 3.20$ m exige dentellón de cortante o talón más amplio, no más acero en la pantalla.
-
-**Parámetros sísmicos** ($L = 16.0$ m)
-
-| $H_w$ (m) | $L/H_w$ | $W_i/W_L$ | $W_c/W_L$ | $h_i/H_w$ | $h_c/H_w$ |
-|--:|--:|--:|--:|--:|--:|
-| 2.00 | 8.00 | 0.144 | 0.793 | 0.375 | 0.506 |
-| 2.50 | 6.40 | 0.180 | 0.772 | 0.375 | 0.510 |
-| 3.00 | 5.33 | 0.216 | 0.749 | 0.375 | 0.514 |
-| 3.50 | 4.57 | 0.252 | 0.723 | 0.375 | 0.519 |
-
-La masa convectiva domina en todos los casos (0.72 a 0.79 de $W_L$), pero al subir el nivel crece la masa impulsiva: el cortante basal aumenta aunque el porcentaje convectivo baje. El oleaje convectivo debe cubrirse con el borde libre de la @eq-ola.
+Los tres criterios se cumplen con holgura, pero el deslizamiento es el más ajustado: si el nivel de agua sube a 3.50 m, $FS_d$ baja a 1.32 y el muro deja de cumplir. El refuerzo correcto es un dentellón o más talón, no más acero en la pantalla.
 :::
 
 ## 5. Errores frecuentes
@@ -637,10 +638,21 @@ La masa convectiva domina en todos los casos (0.72 a 0.79 de $W_L$), pero al sub
   - Omitir $S_d$ reduce el acero requerido entre 25 y 50 %.
   - Ignorar $U_{\text{sub}}$.
   - Confundir brazos de palanca: $y_h = t_z + H_w/3$ para estabilidad externa, $H_w/3$ para el empotramiento de la pantalla.
+- **Confundir volumen útil con volumen total**
+  - $V_u$ no incluye la altura muerta ni el borde libre; $V_{\text{exc}}$ sí incluye la corona entera.
+- **Cubicar el talud mal**
+  - Medir la altura vertical en lugar de la inclinada olvida el factor $\sqrt{1+z^2}$.
+  - En el despeje de $L_b$, tomar la raíz negativa de la cuadrática.
+- **Revestir con geomembrana incompleta**
+  - Omitir la berma, la zanja de anclaje o el traslape subestima la membrana a comprar.
+  - El perímetro del eje de la zanja no es igual al de la corona.
+  - Comprar solo $A_{\text{net}}$: faltan $A_{\text{anc}}$, el traslape y el desperdicio de corte.
+- **Dimensionar la cuneta con el caudal de agua del reservorio**
+  - La cuneta conduce la escorrentía del terreno vecino, no el volumen almacenado.
 
 ## 6. Calculadora interactiva
 
-Ajuste los datos y presione **Calcular**. Los valores iniciales reproducen los ejercicios 2 y 3.
+Ajuste los datos y presione **Calcular**. Los valores iniciales son un caso de referencia; ingrese sus propios datos para ver la cubicación, el revestimiento, la estabilidad del muro y la condición sísmica.
 
 ```{=html}
 <style>

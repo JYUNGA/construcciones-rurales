@@ -16,6 +16,7 @@ format:
     width: 1280
     height: 720
     margin: 0.08
+    scrollable: true
     footer: "Tema 13 · Construcciones Rurales"
     chalkboard:
       theme: chalkboard
@@ -29,23 +30,37 @@ format:
 - **Muro de hormigón armado** — pantalla en voladizo más zapata.
 - Para espacio reducido, suelo permeable o estanqueidad exigida.
 
-## Partición vertical y reglas de oro
+## Partición vertical
 
-$$
-H_{tot} = h_m + h_u + BL \qquad H_w = h_m + h_u
-$$
+$$H_{tot} = h_m + h_u + BL \qquad H_w = h_m + h_u$$
 
-- $h_m$ muerto · $h_u$ útil · $BL$ borde libre $\ge 0.30$ m.
-- Taludes: 3H:1V aguas arriba · 2H:1V aguas abajo.
-- Arcilla $k \le 1\times10^{-9}$ m/s · geomembrana HDPE 1.0 mm.
+| Símbolo | Significado físico y agronómico | Criterio de diseño |
+|:--|:--|:--|
+| $H_{tot}$ | Profundidad total de excavación, corona al fondo. Fija el movimiento de tierras. | $h_m + h_u + BL$; cota de excavación. |
+| $H_w$ | Altura hasta el nivel de aguas máximas (NAME). Define el volumen y el área mojada. | $h_m + h_u$; con ella se cubicula. |
+| $h_m$ | Altura muerta: retiene sedimentos y azolves. No se aprovecha. | 0.30 a 0.50 m; más si hay turbiedad. |
+| $h_u$ | Tirante útil: agua que se extrae para riego o abrevadero. | Sale del balance hídrico. |
+| $BL$ | Borde libre: resguardo entre NAME y corona. Absorbe oleaje y lluvia. | $\ge$ 0.30 m; habitual 0.50–0.60 m. |
 
-## Esquema de referencia
+## Esquema 1 · Corte en terreno natural {.esquema-max}
 
 ::: {.r-stretch}
-![](../assets/img/reservorios-esquema.svg){fig-alt="Corte dual: reservorio excavado con taludes y muro en voladizo con el empuje del agua, los pesos y las presiones de contacto."}
+![](../assets/img/esquema-13a-tierra.svg){fig-alt="Corte transversal de un reservorio excavado con talud 1.5H:1V, partición vertical H_tot, NAME, borde libre, capa de arcilla compactada y cotas."}
 :::
 
-## Formulario esencial
+## Esquema 2 · Corona con geomembrana {.esquema-max}
+
+::: {.r-stretch}
+![](../assets/img/esquema-13b-geomembrana.svg){fig-alt="Detalle de corona: geomembrana HDPE, berma 0.50 m, canal de anclaje 0.40 por 0.60 m con longitud desarrollada, cuneta perimetral y relleno compactado."}
+:::
+
+## Esquema 3 · Muro en voladizo {.esquema-max}
+
+::: {.r-stretch}
+![](../assets/img/esquema-13c-muro.svg){fig-alt="Muro en voladizo con empuje hidrostático triangular, pesos W1, W2 y Ww, brazo y_h, presiones q_max y q_min, puntera, talón y ancho B."}
+:::
+
+## Formulario esencial · 6 ecuaciones
 
 ::: {.formulario}
 ::: {.columns}
@@ -55,159 +70,216 @@ $$
 
 $$V = L_bB_bH + z(L_b+B_b)H^2 + \tfrac{4}{3}z^2H^3$$
 
-**2 · Balance hídrico**
+$V$: volumen; $L_b,B_b$: lado del fondo; $H$: profundidad; $z$: talud horizontal por 1 vertical.
 
-$$V_u = \left(\frac{L_n}{E_a}A_c + E_{pan}K_pA_{esp}\right)\frac{t}{1000}$$
+$$V_u = V(H_w) - V(h_m)$$
 
-**3 · Infiltración (Darcy)**
+**2 · Revestimiento con talud**
 
-$$Q_{inf} = k\,\frac{h_{med}+e_{arc}}{e_{arc}}\,A_m$$
+$$A_{\text{net}} = L_bB_b + \tfrac{P_b+P_{\text{cor}}}{2}H_{\text{tot}}\sqrt{1+z^2} + b_{\text{berma}}P_{\text{cor}}$$
+
+Fondo más taludes inclinados más berma; $\sqrt{1+z^2}$ alarga la altura vertical.
+
+**3 · Anclaje perimetral**
+
+$$L_{\text{des}} = 2h_z + b_z, \qquad A_{\text{anc}} = P_{\text{eje}}L_{\text{des}}$$
+
+$$A_{\text{compra}} = (A_{\text{net}}+A_{\text{anc}})\left(1+\tfrac{b_{\text{tr}}}{b_{\text{rollo}}}\right)(1+f_d)$$
 
 :::
 ::: {.column width="50%"}
 
-**4 · Empuje del agua**
+**4 · Empuje hidrostático**
 
-$$F_h = \tfrac{1}{2}\gamma_wH_w^2 \qquad M_{volc} = F_hy_h$$
+$$F_h = \tfrac{1}{2}\gamma_wH_w^2, \qquad M_{\text{volc}} = F_hy_h$$
+
+$F_h$: empuje; $\gamma_w$: peso específico del agua; $M_{\text{volc}}$: momento de vuelco; $y_h = t_z + H_w/3$: brazo.
 
 **5 · Factores de seguridad**
 
-$$FS_v=\frac{\sum M_{est}}{M_{volc}}\ge 2$$
+$$FS_v = \frac{\sum M_{\text{est}}}{M_{\text{volc}}} \ge 2.0, \qquad FS_d = \frac{\mu\sum V_{\text{net}}}{F_h} \ge 1.5$$
 
-$$FS_d=\frac{\mu\sum V}{F_h}\ge 1.5$$
+:::
+:::
 
 **6 · Presiones de contacto**
 
-$$q_{max,min}=\frac{\sum V}{B}\left(1\pm\frac{6e}{B}\right)$$
+$$q_{\max,\min} = \frac{\sum V_{\text{net}}}{B}\left(1 \pm \frac{6e}{B}\right), \qquad e = \frac{B}{2} - \frac{\sum M_{\text{est}} - \sum M_{\text{volc}}}{\sum V_{\text{net}}}, \qquad |e| \le \frac{B}{6}$$
+
+$B$: ancho total de la zapata; $e$: excentricidad del resultante; $q_{\min} \ge 0$ para no despegar la puntera.
 
 :::
-:::
-:::
 
-## Ejercicio 1 · Cubicación y revestimiento
+## Ejercicio 1 · Cubicación z = 0 contra z = 1.5
 
-Excavación de **20 × 12 m**, talud **1.5H:1V**, con $h_m$ 0.40 m, $h_u$ 2.60 m y $BL$ 0.50 m.
-
-::: {.columns}
-::: {.column width="46%"}
+Vaso de **planta cuadrada**, $V_u$ = **1 200 m³**, con las mismas alturas en ambas variantes.
 
 **Datos**
 
 | Variable | Valor |
 |:---------|------:|
-| Fondo $L_b \times B_b$ | 20 × 12 m |
-| Talud $z$ | 1.5H:1V |
-| $h_m$ / $h_u$ / $BL$ | 0.40 / 2.60 / 0.50 m |
+| $V_u$ | 1 200 m³ |
+| $h_m$ / $h_u$ / $BL$ | 0.40 / 3.00 / 0.50 m |
+| $H_w$ / $H_{tot}$ | 3.40 / 3.90 m |
+| Talud $z$ | 0 (vertical) y 1.5H:1V |
 
+**Resolver en la pizarra** — lado de fondo, huella en corona, excavación, revestimiento y variación %.
+
+## Ejercicio 1 · Desarrollo paso a paso
+
+::: {.pasos}
+::: {.fragment}
+**Alturas** · $H_w = 0.40+3.00 = 3.40$ m · $H_{tot} = 3.40+0.50 = 3.90$ m.
 :::
-::: {.column width="54%"}
 
-**Resolver en la pizarra**
-
-- Volumen muerto y volumen útil.
-- Excavación total hasta la corona.
-- Área neta de revestimiento.
-
+::: {.fragment}
+**Caso z = 0 · Fórmula** · $V_u = L_b^2(H_w - h_m) = L_b^2(3.00) = 1200$.
 :::
+
+::: {.fragment}
+**Caso z = 0 · Sustitución** · $L_b = \sqrt{1200/3.00} = \sqrt{400} = 20.00$ m.
+:::
+
+::: {.fragment}
+**Caso z = 0 · Resultado** · huella $400.0$ m² · $V_{exc} = 400.0(3.90) = 1560.00$ m³ · $A_{net} = 712.0$ m².
+:::
+
+::: {.fragment}
+**Caso z = 1.5 · Fórmula** · $3.00L_b^2 + 34.20L_b + 117.72 = 1200$ → $3.00L_b^2 + 34.20L_b - 1082.28 = 0$.
+:::
+
+::: {.fragment}
+**Caso z = 1.5 · Sustitución** · raíz positiva · $L_b = 14.13$ m · $L_{cor} = 14.13 + 2(1.5)(3.90) = 25.83$ m.
+:::
+
+::: {.fragment}
+**Caso z = 1.5 · Resultado** · huella $667.2$ m² · $V_{exc} = 1601.45$ m³ · $A_{net} = 761.6$ m².
 :::
 
 ::: {.fragment .resultados}
-**Resultados** — $V_m$ = 103.87 m³ · $V_u$ = 1129.13 m³ · $V_{exc}$ = 1556.63 m³ · $A_{rev}$ = 776.33 m²
+**Comparación** · lado $-29.35$ % · huella $+66.80$ % · excavación $+2.66$ % · revestimiento $+6.96$ %.
+:::
 :::
 
-## Ejercicio 2 · Balance hídrico y tierras
+## Ejercicio 2 · Geomembrana y cuneta
 
-Riego de **12 ha** con lámina neta de 5.5 mm/día al 85 %, durante 5 días.
-
-::: {.columns}
-::: {.column width="50%"}
+Reservorio **24.0 × 16.0 m**, talud **2H:1V**, con **h_m** 0.30 m, **h_u** 2.40 m y **BL** 0.50 m.
 
 **Datos**
 
 | Variable | Valor |
 |:---------|------:|
-| $E_{pan}$ · $K_p$ | 6.2 mm/d · 0.75 |
-| $k$ · $e_{arc}$ · $h_{med}$ | 2.5·10⁻⁶ cm/s · 0.40 m · 2.20 m |
-| Relleno · banco | 2150 · 2600 m³ |
-| $F_c$ · abundamiento | 0.88 · 25 % |
+| $H_w$ / $H_{tot}$ | 2.70 / 3.20 m |
+| Berma · zanja $b_z \times h_z$ | 0.50 · 0.40 × 0.60 m |
+| Rollo · traslape · desperdicio | 7 × 50 m · 0.15 m · 6 % |
+| Cuneta $C$ · $i$ · $A_{ap}$ | 0.55 · 90 mm/h · 0.80 ha |
+| Cuneta $b$ · $z$ · $n$ · $S$ | 0.50 m · 1:1 · 0.025 · 0.4 % |
 
+**Resolver en la pizarra** — área neta, anclaje, área de compra, rollos y dimensionamiento de la cuneta.
+
+## Ejercicio 2 · Desarrollo paso a paso
+
+::: {.pasos}
+::: {.fragment}
+**Geometría** · $L_{cor} = 24.0 + 2(2.0)(3.20) = 36.80$ m · $B_{cor} = 16.0 + 12.80 = 28.80$ m · $L_{talud} = 3.20\sqrt{5} = 7.1554$ m.
 :::
-::: {.column width="50%"}
 
-**Resolver en la pizarra**
-
-- Caudal y volumen de riego.
-- Pérdidas por evaporación e infiltración.
-- Balance corte–relleno y viajes.
-
+::: {.fragment}
+**Área neta · Fórmula** · $A_{net} = L_bB_b + \frac{P_b+P_{cor}}{2}L_{talud} + b_{berma}P_{cor}$.
 :::
+
+::: {.fragment}
+**Área neta · Sustitución** · $384.00 + \frac{80.00+131.20}{2}(7.1554) + 0.50(131.20)$.
+:::
+
+::: {.fragment}
+**Área neta · Resultado** · $A_{fondo} = 384.00$ · $A_{taludes} = 755.61$ · $A_{berma} = 65.60$ · $A_{net} = 1205.21$ m².
+:::
+
+::: {.fragment}
+**Anclaje · Fórmula → Sustitución** · $L_{des} = 2(0.60) + 0.40 = 1.60$ m · $P_{eje} = 131.20 + 8(0.50) = 135.20$ m.
+:::
+
+::: {.fragment}
+**Anclaje · Resultado** · $A_{anc} = 135.20(1.60) = 216.32$ m² · $A_{colocada} = 1421.53$ m².
+:::
+
+::: {.fragment}
+**Compra** · factor $= (1 + 0.15/7.0)(1.06) = 1.0827$ · $A_{compra} = 1421.53(1.0827) = 1539.11$ m².
+:::
+
+::: {.fragment}
+**Rollos** · $\frac{1539.11}{350} = 4.40$ → **5 rollos** de 7 × 50 m = 1750 m² · reserva **210.89** m².
+:::
+
+::: {.fragment}
+**Cuneta · Fórmula → Sustitución** · $Q_d = \frac{0.55(90)(0.80)}{360} = 0.110$ m³/s · $A = 0.30(0.50+0.30) = 0.2400$ m².
+:::
+
+::: {.fragment}
+**Cuneta · Sustitución** · $P = 0.50 + 2(0.30)\sqrt{2} = 1.3485$ m · $R = 0.2400/1.3485 = 0.1780$ m · $V = \frac{1}{0.025}R^{2/3}S^{1/2} = 0.8004$ m/s.
 :::
 
 ::: {.fragment .resultados}
-**Resultados** — $V_{u,bruto}$ = 4048.48 m³ · pérdidas 166.13 m³ (4.28 %) · banco requerido 2443.18 m³ · 20 viajes
+**Cuneta · Resultado** · $Q_{cap} = 0.2400(0.8004) = 0.1921$ m³/s · margen $\frac{0.1921}{0.110} = 1.75$ · $H = 0.40$ m · $B_s = 1.30$ m.
+:::
 :::
 
-## Ejercicio 3 · Estabilidad y ACI 350
+## Ejercicio 3 · Estabilidad de un muro en voladizo
 
-Muro en voladizo por metro lineal: $H_m$ 3.00 m, $t_w$ 0.30 m, $H_w$ 2.70 m, $BL$ 0.30 m.
-
-::: {.columns}
-::: {.column width="54%"}
+Muro por metro lineal: **H_m** 3.00 m, **t_w** 0.30 m, **H_w** 2.70 m, **BL** 0.30 m.
 
 **Datos**
 
 | Variable | Valor |
 |:---------|------:|
 | $t_z$ · $b_p$ · $b_t$ | 0.40 · 0.60 · 2.60 m |
+| $B$ total | 3.50 m |
 | $\mu$ · $q_{adm}$ | 0.55 · 180 kPa |
-| $f'_c$ · $f_y$ · $c_c$ | 28 · 420 MPa · 50 mm |
-| Armado propuesto | Ø12 @ 125 mm |
+| $\gamma_c$ · $\gamma_w$ | 24 · 9.81 kN/m³ |
 
-:::
-::: {.column width="46%"}
+**Resolver en la pizarra** — pesos, momentos, empuje, FS_v, FS_d, excentricidad y presiones.
 
-**Resolver en la pizarra**
+## Ejercicio 3 · Desarrollo paso a paso
 
-- Vuelco y deslizamiento.
-- Excentricidad y presiones.
-- Acero por ACI 350.
-
-:::
+::: {.pasos}
+::: {.fragment}
+**Pesos · Fórmula** · $W_1 = t_wH_m\gamma_c$ · $W_2 = Bt_z\gamma_c$ · $W_w = b_tH_w\gamma_w$ · $x$ hasta la puntera.
 :::
 
-::: {.fragment .resultados}
-**Resultados** — $FS_v$ = 4.87 · $FS_d$ = 1.91 · $e$ = 0.299 ≤ 0.583 m · $q$ = 53.62 / 17.28 kPa · $A_s$ = 904.8 mm²/m
+::: {.fragment}
+**Pesos · Sustitución** · $W_1 = 0.30(3.00)(24)$ · $W_2 = 3.50(0.40)(24)$ · $W_w = 2.60(2.70)(9.81)$.
 :::
 
-## Ejercicio 4 · Análisis paramétrico y sismo
-
-**A.** $V_u$ = 1000 m³, $z$ = 2.0, $BL$ = 0.40 m, $E_{real}$ 5 mm/día, con $H_w$ de 2.0 a 3.5 m.
-
-**B.** Muro de $B$ = 3.50 m, $L$ = 16.0 m y $S_d$ = 1.344.
-
-::: {.columns}
-::: {.column width="50%"}
-
-**Datos**
-
-| Variable | Valor |
-|:---------|------:|
-| $V_u$ · $z$ · $BL$ | 1000 m³ · 2.0 · 0.40 m |
-| $E_{real}$ | 5 mm/día |
-| $B$ · $L$ · $S_d$ | 3.50 · 16.0 m · 1.344 |
-
+::: {.fragment}
+**Pesos · Resultado** · $W_1 = 21.60$ · $W_2 = 33.60$ · $W_w = 68.87$ kN/m · $\sum V_{net} = 124.07$ kN/m · $x_1 = 0.75$ · $x_2 = 1.75$ · $x_w = 2.20$ m.
 :::
-::: {.column width="50%"}
 
-**Resolver en la pizarra**
-
-- Planta y pérdida mensual por profundidad.
-- Estabilidad según la altura de agua.
-- Alturas críticas y masas sísmicas.
-
+::: {.fragment}
+**Momentos** · $\sum M_{est} = 21.60(0.75) + 33.60(1.75) + 68.87(2.20) = 226.51$ kN·m/m.
 :::
+
+::: {.fragment}
+**Empuje · Fórmula → Sustitución** · $F_h = \tfrac{1}{2}\gamma_wH_w^2 = \tfrac{1}{2}(9.81)(2.70)^2$ · $y_h = t_z + H_w/3 = 0.40 + 2.70/3$.
+:::
+
+::: {.fragment}
+**Empuje · Resultado** · $F_h = 35.76$ kN/m · $y_h = 1.30$ m · $M_{volc} = 35.76(1.30) = 46.49$ kN·m/m.
+:::
+
+::: {.fragment}
+**Factores de seguridad** · $FS_v = \frac{226.51}{46.49} = 4.87 \ge 2.0$ · $FS_d = \frac{0.55(124.07)}{35.76} = 1.91 \ge 1.5$.
+:::
+
+::: {.fragment}
+**Excentricidad** · $x_R = \frac{226.51 - 46.49}{124.07} = 1.451$ m · $e = 1.75 - 1.451 = 0.299$ m · $\frac{B}{6} = 0.583$ m.
+:::
+
+::: {.fragment}
+**Presiones · Fórmula → Sustitución** · $q = \frac{\sum V_{net}}{B}\left(1 \pm \frac{6e}{B}\right) = 35.45\left(1 \pm \frac{6(0.299)}{3.50}\right)$.
 :::
 
 ::: {.fragment .resultados}
-**Resultados** — A: superficie −19.3 % y evaporación −20.4 % · B: $FS_d$ crítico a 3.20 m · tercio medio a 3.67 m
+**Presiones · Resultado** · $q_{max} = 53.62$ kPa $\le 180$ · $q_{min} = 17.28$ kPa $\ge 0$ · **CUMPLE**.
+:::
 :::
