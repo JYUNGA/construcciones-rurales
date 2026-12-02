@@ -56,4 +56,6 @@ Eres un asistente especializado en publicación científica y didáctica para in
 
    - el botón de presentación al inicio de la guía correspondiente;
 
+   - **Coherencia numérica guía ↔ presentación:** si se modifica o corrige cualquier dato, fórmula o resultado de un ejercicio en `temas/XX.qmd`, es obligatorio actualizar en el mismo commit la lámina correspondiente en `presentaciones/XX.qmd` para mantener coherencia numérica exacta;
+
    - después ejecuta `quarto render` y cierra con commit y `git push` a `main`; nunca dejes un tema publicado sin su enlace en el sidebar, en la tabla y sin su presentación.
