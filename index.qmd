@@ -5,20 +5,24 @@ title: "Construcciones Rurales"
 Apuntes de clase, ejercicios resueltos y herramientas interactivas de construcciones rurales, materiales e infraestructura agropecuaria.
 Pensado para leerse en el celular y para proyectarse en el aula.
 
-## Unidades
+## Temas
 
-| Unidad | Tema | Material |
-|:-------|:-----|:--------:|
-| [01](unidades/01-diseno-reservorios.qmd) | Reservorios en terreno natural y con muros de hormigón | Apuntes + 4 ejercicios + calculadora |
+Cada tema tiene dos materiales: la **guía de estudio** (apuntes, ejercicios resueltos y calculadora) y la **presentación de clase** para proyectar y anotar en vivo.
+
+| Tema | Contenido | Guía de estudio | Presentación de clase |
+|:----:|:----------|:----------------|:----------------------|
+| 13 | Diseño de reservorios en terreno natural y con muros de hormigón | [Guía de estudio](temas/13-diseno-reservorios.qmd) | [Presentación](presentaciones/13-diseno-reservorios.html) |
 
 <!--
-Al crear cada unidad en `unidades/`, añade su fila así:
+Al crear cada tema en `temas/`, añade su fila así y crea también su
+presentación en `presentaciones/`:
 
-| [02](unidades/02-materiales-locales.qmd) | Materiales locales de construcción | Apuntes + 3 ejercicios |
+| 14 | Materiales locales de construcción | [Guía de estudio](temas/14-materiales-locales.qmd) | [Presentación](presentaciones/14-materiales-locales.html) |
 -->
 
 ::: {.callout-tip collapse="true" title="Cómo usar este sitio"}
-- En el celular, abre el menú lateral para saltar entre unidades.
+- En el celular, abre el menú lateral para saltar entre temas.
 - Las pistas y las resoluciones están plegadas: ábrelas después de intentar el ejercicio.
-- Al final de cada unidad encontrarás una herramienta interactiva para variar los datos.
+- Al final de cada tema encontrarás una herramienta interactiva para variar los datos.
+- Para la clase proyectada, abre la presentación: avanza con la barra espaciadora y usa la pizarra para anotar sobre las diapositivas.
 :::

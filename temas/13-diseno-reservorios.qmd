@@ -1,9 +1,11 @@
 ---
-title: "Diseño de reservorios en terreno natural y con muros de hormigón"
+title: "Tema 13 · Diseño de reservorios en terreno natural y con muros de hormigón"
 ---
 
 Un reservorio rural almacena agua para riego, abrevadero o consumo.
 Se resuelve con dos familias: excavación en terreno natural (económica, exige suelo estable) o muros de hormigón armado (espacios reducidos, suelos permeables).
+
+<a class="boton-presentacion" href="../presentaciones/13-diseno-reservorios.html">▶ Abrir presentación de clase en vivo</a>
 
 ## 1. Resumen conceptual
 

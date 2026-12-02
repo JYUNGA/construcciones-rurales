@@ -1,0 +1,213 @@
+---
+title: "Tema 13 · Diseño de reservorios"
+subtitle: "Terreno natural y muros de hormigón armado"
+author: "Construcciones Rurales"
+lang: es
+format:
+  revealjs:
+    theme: [simple, tema-clase.scss]
+    slide-number: true
+    progress: true
+    controls: true
+    touch: true
+    center: false
+    transition: slide
+    incremental: false
+    width: 1280
+    height: 720
+    margin: 0.08
+    footer: "Tema 13 · Construcciones Rurales"
+    chalkboard:
+      theme: chalkboard
+      buttons: true
+---
+
+## Dos familias, una decisión
+
+- **Terreno natural** — excavado, de terraplén o mixto.
+- Económico y de gran volumen; exige suelo estable.
+- **Muro de hormigón armado** — pantalla en voladizo más zapata.
+- Para espacio reducido, suelo permeable o estanqueidad exigida.
+
+## Partición vertical y reglas de oro
+
+$$
+H_{tot} = h_m + h_u + BL \qquad H_w = h_m + h_u
+$$
+
+- $h_m$ muerto · $h_u$ útil · $BL$ borde libre $\ge 0.30$ m.
+- Taludes: 3H:1V aguas arriba · 2H:1V aguas abajo.
+- Arcilla $k \le 1\times10^{-9}$ m/s · geomembrana HDPE 1.0 mm.
+
+## Esquema de referencia
+
+::: {.r-stretch}
+![](../assets/img/reservorios-esquema.svg){fig-alt="Corte dual: reservorio excavado con taludes y muro en voladizo con el empuje del agua, los pesos y las presiones de contacto."}
+:::
+
+## Formulario esencial
+
+::: {.formulario}
+::: {.columns}
+::: {.column width="50%"}
+
+**1 · Cubicación**
+
+$$V = L_bB_bH + z(L_b+B_b)H^2 + \tfrac{4}{3}z^2H^3$$
+
+**2 · Balance hídrico**
+
+$$V_u = \left(\frac{L_n}{E_a}A_c + E_{pan}K_pA_{esp}\right)\frac{t}{1000}$$
+
+**3 · Infiltración (Darcy)**
+
+$$Q_{inf} = k\,\frac{h_{med}+e_{arc}}{e_{arc}}\,A_m$$
+
+:::
+::: {.column width="50%"}
+
+**4 · Empuje del agua**
+
+$$F_h = \tfrac{1}{2}\gamma_wH_w^2 \qquad M_{volc} = F_hy_h$$
+
+**5 · Factores de seguridad**
+
+$$FS_v=\frac{\sum M_{est}}{M_{volc}}\ge 2$$
+
+$$FS_d=\frac{\mu\sum V}{F_h}\ge 1.5$$
+
+**6 · Presiones de contacto**
+
+$$q_{max,min}=\frac{\sum V}{B}\left(1\pm\frac{6e}{B}\right)$$
+
+:::
+:::
+:::
+
+## Ejercicio 1 · Cubicación y revestimiento
+
+Excavación de **20 × 12 m**, talud **1.5H:1V**, con $h_m$ 0.40 m, $h_u$ 2.60 m y $BL$ 0.50 m.
+
+::: {.columns}
+::: {.column width="46%"}
+
+**Datos**
+
+| Variable | Valor |
+|:---------|------:|
+| Fondo $L_b \times B_b$ | 20 × 12 m |
+| Talud $z$ | 1.5H:1V |
+| $h_m$ / $h_u$ / $BL$ | 0.40 / 2.60 / 0.50 m |
+
+:::
+::: {.column width="54%"}
+
+**Resolver en la pizarra**
+
+- Volumen muerto y volumen útil.
+- Excavación total hasta la corona.
+- Área neta de revestimiento.
+
+:::
+:::
+
+::: {.fragment .resultados}
+**Resultados** — $V_m$ = 103.87 m³ · $V_u$ = 1129.13 m³ · $V_{exc}$ = 1556.63 m³ · $A_{rev}$ = 776.33 m²
+:::
+
+## Ejercicio 2 · Balance hídrico y tierras
+
+Riego de **12 ha** con lámina neta de 5.5 mm/día al 85 %, durante 5 días.
+
+::: {.columns}
+::: {.column width="50%"}
+
+**Datos**
+
+| Variable | Valor |
+|:---------|------:|
+| $E_{pan}$ · $K_p$ | 6.2 mm/d · 0.75 |
+| $k$ · $e_{arc}$ · $h_{med}$ | 2.5·10⁻⁶ cm/s · 0.40 m · 2.20 m |
+| Relleno · banco | 2150 · 2600 m³ |
+| $F_c$ · abundamiento | 0.88 · 25 % |
+
+:::
+::: {.column width="50%"}
+
+**Resolver en la pizarra**
+
+- Caudal y volumen de riego.
+- Pérdidas por evaporación e infiltración.
+- Balance corte–relleno y viajes.
+
+:::
+:::
+
+::: {.fragment .resultados}
+**Resultados** — $V_{u,bruto}$ = 4048.48 m³ · pérdidas 166.13 m³ (4.28 %) · banco requerido 2443.18 m³ · 20 viajes
+:::
+
+## Ejercicio 3 · Estabilidad y ACI 350
+
+Muro en voladizo por metro lineal: $H_m$ 3.00 m, $t_w$ 0.30 m, $H_w$ 2.70 m, $BL$ 0.30 m.
+
+::: {.columns}
+::: {.column width="54%"}
+
+**Datos**
+
+| Variable | Valor |
+|:---------|------:|
+| $t_z$ · $b_p$ · $b_t$ | 0.40 · 0.60 · 2.60 m |
+| $\mu$ · $q_{adm}$ | 0.55 · 180 kPa |
+| $f'_c$ · $f_y$ · $c_c$ | 28 · 420 MPa · 50 mm |
+| Armado propuesto | Ø12 @ 125 mm |
+
+:::
+::: {.column width="46%"}
+
+**Resolver en la pizarra**
+
+- Vuelco y deslizamiento.
+- Excentricidad y presiones.
+- Acero por ACI 350.
+
+:::
+:::
+
+::: {.fragment .resultados}
+**Resultados** — $FS_v$ = 4.87 · $FS_d$ = 1.91 · $e$ = 0.299 ≤ 0.583 m · $q$ = 53.62 / 17.28 kPa · $A_s$ = 904.8 mm²/m
+:::
+
+## Ejercicio 4 · Análisis paramétrico y sismo
+
+**A.** $V_u$ = 1000 m³, $z$ = 2.0, $BL$ = 0.40 m, $E_{real}$ 5 mm/día, con $H_w$ de 2.0 a 3.5 m.
+
+**B.** Muro de $B$ = 3.50 m, $L$ = 16.0 m y $S_d$ = 1.344.
+
+::: {.columns}
+::: {.column width="50%"}
+
+**Datos**
+
+| Variable | Valor |
+|:---------|------:|
+| $V_u$ · $z$ · $BL$ | 1000 m³ · 2.0 · 0.40 m |
+| $E_{real}$ | 5 mm/día |
+| $B$ · $L$ · $S_d$ | 3.50 · 16.0 m · 1.344 |
+
+:::
+::: {.column width="50%"}
+
+**Resolver en la pizarra**
+
+- Planta y pérdida mensual por profundidad.
+- Estabilidad según la altura de agua.
+- Alturas críticas y masas sísmicas.
+
+:::
+:::
+
+::: {.fragment .resultados}
+**Resultados** — A: superficie −19.3 % y evaporación −20.4 % · B: $FS_d$ crítico a 3.20 m · tercio medio a 3.67 m
+:::
