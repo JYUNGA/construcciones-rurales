@@ -9,9 +9,13 @@ Pensado para leerse en el celular y para proyectarse en el aula.
 
 Cada tema tiene dos materiales: la **guía de estudio** (apuntes, ejercicios resueltos y calculadora) y la **presentación de clase** para proyectar y anotar en vivo.
 
+::: {.tabla-temas}
+
 | Tema | Contenido | Guía de estudio | Presentación de clase |
 |:----:|:----------|:----------------|:----------------------|
-| 13 | Diseño de reservorios en terreno natural y con muros de hormigón | [Guía de estudio](temas/13-diseno-reservorios.qmd) | [Presentación](presentaciones/13-diseno-reservorios.html) |
+| 13 | Diseño de reservorios en terreno natural y con muros de hormigón | [📖 Guía de estudio](temas/13-diseno-reservorios.qmd){.boton-tema .boton-tema-guia} | [▶ Presentación de clase](presentaciones/13-diseno-reservorios.html){.boton-tema .boton-tema-pres} |
+
+:::
 
 <!--
 Al crear cada tema en `temas/`, añade su fila así y crea también su

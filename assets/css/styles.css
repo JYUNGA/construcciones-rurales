@@ -121,3 +121,104 @@ table.table,
     break-inside: avoid;
   }
 }
+
+/* ==================================================================
+   Tabla de temas: no desborda en móvil + botones guía/presentación
+   ================================================================== */
+
+/* Neutraliza la regla móvil genérica `table{display:block;overflow-x...}` */
+.tabla-temas table {
+  display: table !important;
+  width: 100% !important;
+  max-width: 100%;
+  overflow-x: visible !important;
+  white-space: normal !important;
+  table-layout: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla-temas th,
+.tabla-temas td {
+  border: 1px solid #e4e7ec;
+  padding: 0.5rem 0.6rem;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+/* Botones de acción (guía / presentación) */
+.boton-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0.15rem 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.55rem;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.25;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+  white-space: normal;
+  text-align: center;
+}
+
+.boton-tema-guia { background: #1f6feb; color: #ffffff !important; }
+.boton-tema-pres { background: #b42318; color: #ffffff !important; }
+.boton-tema-guia:hover, .boton-tema-guia:focus { background: #1a5fce; }
+.boton-tema-pres:hover, .boton-tema-pres:focus { background: #8f1c12; }
+.boton-tema:hover, .boton-tema:focus { text-decoration: none; }
+
+/* --- Móvil: cada tema como tarjeta; sin scroll horizontal --------- */
+@media (max-width: 575.98px) {
+  .tabla-temas table { font-size: 0.95rem; }
+
+  /* oculta cabecera de tabla */
+  .tabla-temas thead { display: none !important; }
+
+  /* convierte la tabla en lista de tarjetas */
+  .tabla-temas table,
+  .tabla-temas tbody,
+  .tabla-temas tr,
+  .tabla-temas td {
+    display: block !important;
+    width: 100% !important;
+    white-space: normal !important;
+  }
+
+  .tabla-temas tr {
+    border: 1px solid #d0d5dd;
+    border-radius: 0.7rem;
+    padding: 0.65rem 0.8rem;
+    margin: 0.8rem 0;
+    background: #ffffff;
+  }
+
+  .tabla-temas td {
+    border: 0 !important;
+    padding: 0.3rem 0 !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* etiquetas de cada celda (sustituyen a la cabecera oculta) */
+  .tabla-temas tbody td:nth-child(1)::before,
+  .tabla-temas tbody td:nth-child(2)::before {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #667085;
+    margin-bottom: 0.15rem;
+  }
+  .tabla-temas tbody td:nth-child(1)::before { content: "Tema"; }
+  .tabla-temas tbody td:nth-child(2)::before { content: "Contenido"; }
+
+  /* botones a ancho completo, apilados */
+  .tabla-temas .boton-tema {
+    display: flex !important;
+    width: 100%;
+    margin: 0.35rem 0;
+    padding: 0.7rem 0.9rem;
+  }
+}
